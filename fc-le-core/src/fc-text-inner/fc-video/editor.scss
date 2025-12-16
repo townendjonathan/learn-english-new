@@ -1,0 +1,49 @@
+/**
+ * The following styles get applied inside the editor only.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+
+@use '../../../base/scss/base-style.scss' as *;
+
+$blockName: 'wp-block-fc-block-fc-video';
+
+.#{$blockName} {
+
+    .video-container{
+
+        .video-placeholder,.video-placeholder__thumb{
+
+            //Position
+            position: relative;
+
+            //Structure
+            width: 100%;
+            height: 100%;
+
+            img{
+
+                //Position
+                position: absolute;
+                @include topLeftCenter();
+
+                //Structure
+                width: 100%;
+            }
+        }
+
+
+        //States
+        &.youtube-short{
+            .video-placeholder,.video-placeholder__thumb{
+
+                img {
+
+                    //Structure
+                    height: 100%;
+                    width: auto;
+                }
+            }
+        }
+    }
+}

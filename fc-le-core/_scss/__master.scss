@@ -1,0 +1,39 @@
+/*! 
+	Created by Feel Created Ltd. 
+	© Copyright Feel Created Ltd 2020. All Rights Reserved
+*/
+
+//load in functions and variables
+
+ 
+//Critical
+@use '_core.critical_load/critical.normal.scss' as *;
+@use '_core.critical_load/critical.fonts.scss' as *;
+
+//Core load
+@use '_core.normal_load/normal.global.scss' as *; 
+@use '_core.normal_load/normal.fonts.scss' as *;
+@use '_core.normal_load/normal.forms.scss' as *;
+
+@use '_core.normal_load/normal.gutenberg-catch.scss' as *;
+@use '_core.normal_load/normal.scrollbar.scss' as *;
+
+//Theme
+@use '_theme/theme.site.normal.scss' as *;
+@use '_theme/theme.wordpress.scss' as *;
+@use '_theme/menus/menu.mobile.scss' as *;
+@use '_theme/general/general.general-button.normal.scss' as *;
+@use '_theme/general/general.general-slider.normal' as *;
+@use '_theme/general/general.text-grid.normal' as *;
+@use '_core.normal_load/ani_burgers/hamburgers';
+
+//Blocks
+@use '_theme/blocks/block.link-item.scss' as *;
+@use '_theme/blocks/block.search-loop.scss' as *;
+
+//Pop-ups
+
+//Template
+
+//Menus
+

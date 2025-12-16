@@ -1,0 +1,54 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "fc-block/fc-background-image",
+	"version": "0.1.12",
+	"title": "Image / Background Image",
+	"category": "fc-theme-core",
+	"icon": "editor-justify",
+	"description": "A block that allows you to set a background image or foreground image.",
+	"supports": {
+		"html": false,
+		"color": {
+			"text": false,
+			"background": false,
+			"gradients": true
+		}
+	},
+	"textdomain": "fc-background-image",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"attributes": {
+		"boxShadow": {"type": "string", "default": ""},
+		"imageLabel": {"type": "string", "default": ""},
+		"align": {"type": "string", "default": ""},
+		"imageSetWidth": {"type": "number", "default": 100},
+		"imageSpacing": {"type": "number", "default": 0},
+		"foregroundImage": {"type": "boolean", "default": true},
+		"imageURL": {"type": "string"},
+		"imageID": {"type": "number"},
+		"imageAlt": {"type": "string"},
+		"imageHeight": {"type": "number"},
+		"imageHeightSet": {"type": "string", "default": "regular"},
+		"mobileImageID": {"type": "number"},
+		"mobileImageAlt": {"type": "string"},
+		"mobileImageWidth": {"type": "number"},
+		"mobileImageHeight": {"type": "number"},
+		"borderRadius": {"type": "number", "default": 0},
+		"newTab": {"type": "boolean", "default": false},
+		"linkLabel": {"type": "string", "default": "Read More"},
+		"linkDescription": {"type": "string", "default": ""},
+		"buttonLink": {"type": "string", "default": ""},
+		"setMaxHeight": {"type": "boolean", "default": false},
+		"maxImageHeight": {"type": "number", "default": 300},
+		"block_reference": {"type": "string"},
+		"preview": {"type": "boolean", "default": false}
+	},
+	"example": {
+		"viewportWidth": 1500,
+		"attributes": {
+			"preview": true
+		}
+	}
+}

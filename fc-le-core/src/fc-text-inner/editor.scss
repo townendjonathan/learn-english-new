@@ -1,0 +1,40 @@
+/**
+ * The following styles get applied inside the editor only.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+
+@use '../../base/scss/base-style.scss' as *;
+
+$blockName: 'wp-block-fc-block-fc-text-inner';
+
+.#{$blockName} {
+
+
+    //General
+    border: 1px dashed #b3d8f5;
+
+
+    >.block-editor-inner-blocks >.block-editor-block-list__layout{
+
+        //Spacing
+        padding: {
+            bottom: 50px;
+        }
+
+        >.block-list-appender{
+
+            //Position
+            position: absolute;
+            bottom: 0;
+            z-index: 3;
+
+            button{
+
+                &:after{
+                    content: 'Add Block to column';
+                }
+            }
+        }
+    }
+}

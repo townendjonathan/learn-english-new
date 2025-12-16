@@ -1,0 +1,43 @@
+@use '../../scss/base-style.scss' as *;
+
+.success-message{
+    
+    //General
+    background: {
+        color: rgba(#EFEFEF, 0.5); 
+    }
+    overflow: hidden;
+
+    //Spacing
+    padding: 5%;
+
+    //Elements
+    span{
+
+        //Structure
+        display: inline-block;
+        width: 100%;
+
+        //General
+        background: {
+            color: $success_green;
+        }
+
+        //Text
+        font: {
+            weight: font_weight_medium;
+        }
+        color: $white;
+
+        //Spacing
+        margin: {
+            bottom: #{'clamp(5px,0.33vw,10px)'};
+            top: 0;
+        }
+        //padding: #{'clamp(5px,0.33vw,10px)'};
+    }
+    p{
+        padding: 0;
+        font-size: 18px;
+    }
+}

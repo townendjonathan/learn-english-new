@@ -1,0 +1,32 @@
+"course_module": {
+    "type_reference": "course_module",
+    "label": "Course Module",
+    "label_plural": "Course Modules",
+    "slug": "course-modules",
+    "is_public": false,
+    "has_archive": false,
+    "exclude_from_search": true,
+    "gutenberg": true,
+    "supports": {
+        "title": true,
+        "editor": true,
+        "custom-fields": true
+    },
+    "menu_position": 51,
+    "admin_sub_menu": "global-courses",
+    "dashicon": "dashicons-networking",
+    "meta_fields": {
+        "ModuleCode": {
+            "key": "themeMeta_CourseModule_ModuleCode",
+            "type": "string",
+            "default": ""
+        },
+        "ModuleOptional": {
+            "key": "themeMeta_CourseModule_ModuleOptional",
+            "type": "string",
+            "default": "required"
+        }
+    },
+    "taxonomies": {
+    }
+},

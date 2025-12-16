@@ -1,0 +1,7 @@
+<a class="general-button <?php echo isset($genButClasses)? $genButClasses : 'peach-bg white-text'; ?>" href="<?php echo esc_url($genButLink); ?>" aria-label="<?php echo strip_tags($genButText); ?>" title="<?php echo strip_tags($genButText); ?>" <?php echo isset($genTargetBlank) &&  $genTargetBlank ? 'target="_blank" rel="noopener noreferrer"' : NULL; ?> <?php if(isset($genButAttrs) && $genButAttrs) { foreach($genButAttrs as $attKey => $attVal) { echo ' data-'.$attKey.'="'.$attVal.'"'; } } ?> <?php if(isset($genButVideo) && isset($genButVideo['code']) && $genButVideo['code']) { ?>data-video-code="<?php echo $genButVideo['code']; ?>" data-video-source="<?php echo $genButVideo['source'] ? $genButVideo['source'] : 'youtube'; ?>"<?php } ?>>
+    <span><?php echo isset($genButText) && $genButText ? $genButText : 'Find out more'; ?> </span>
+    <?php if(isset($withArrow) && $withArrow){ ?>
+    <img width="13" height="21" src="<?php echo TEMPLATE_URL; ?>/images/svgs/shapes/arrow_right_<?php echo isset($genButArrow) && $genButArrow ? $genButArrow : 'white'; ?>.svg" alt="Arrow"/> 
+    <?php } ?>
+</a>
+<?php unset($genButText, $genButClasses, $genButLink, $genTargetBlank, $genButAttrs, $withArrow); ?>    

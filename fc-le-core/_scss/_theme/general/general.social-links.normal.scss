@@ -1,0 +1,52 @@
+//variables
+@use '../../_core.variables/_index.scss' as *;
+
+//Functions
+@use '../../_core.master/_index.scss' as *;
+
+.social-links{
+
+	//Elements
+	li{
+
+		//Position
+		position: relative;
+
+		//Spacing
+		padding: {
+			left: #{'clamp(5px,0.33vw,10px)'};
+			right: #{'clamp(5px,0.33vw,10px)'};
+		}
+
+		//Elements
+		a{
+
+			//Structure
+			display: block;
+			
+			//Structure
+			//width: #{'clamp(30px,2.33vw,60px)'};
+			height: auto;
+
+			//Text
+			line-height: 1em;
+			text: {
+				transform: uppercase;
+			}
+			font: {
+				weight: $font_weight_semi_bold;
+			}
+
+			//Elements
+			img{
+
+				//Structure
+				width: 100%;
+				height: auto;
+
+				//General
+				fill: $black;
+			}
+		}
+	}
+}

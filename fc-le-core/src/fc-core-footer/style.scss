@@ -1,0 +1,385 @@
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+@use '../../base/scss/base-style.scss' as *;
+
+$blockName: 'wp-block-fc-block-fc-core-footer';
+
+.#{$blockName} {
+
+    //General
+    overflow: hidden;
+    background-color: $light_blue;
+    border: {
+        top: 1px solid $dark_blue;
+    }
+
+    .pg-sec-inner{
+
+        //Spacing
+        padding: {
+            top: 0;
+        }
+    }
+    .footer-top-row{
+
+
+        .footer-main-image{
+
+            //Structure
+            width: 360px;
+            margin: 0 auto;
+
+            img{
+
+                //Position
+                position: relative;
+                margin-top: -80px;
+
+                //Structure
+                width: 100%;
+            }
+        }
+        .footer-info__address{
+
+            //Text
+            font: {
+                size: 16px;
+            }
+            line-height: 1.6em;
+            text: {
+                decoration: none;
+            }
+            
+        }
+        .footer-info__email,.footer-info__phone{
+
+            //Structure
+            display: block;
+
+            //Text
+            font: {
+                size: 16px;
+            }
+            line-height: 1.2em;
+            text: {
+                decoration: none;
+            }
+        }
+    }
+    .footer-info{
+
+
+        //Spaicng
+        margin: {
+            top: 30px !important;
+        }
+    
+        //Elements
+        .footer-info__rows{
+
+            //Spacing
+            margin: {
+                bottom: 35px !important;
+            }
+
+            //Elements
+            @include list-set($i: 1, $s: 0px, $sb: 30px);
+        }
+        .footer-info__title{
+
+            //Text
+            font: {
+                weight: $font_weight_semi_bold;
+                size: 20px;
+                family: $font_family_title;
+            }
+
+            //Spacing
+            padding: {
+                bottom: 13px;
+            }
+
+            //States
+            &.margin-top{
+
+                //SPacing
+                margin-top: 25px;
+                padding: {
+                    bottom: 0;
+                }
+            }
+            &.small-title{
+
+                font: {
+                    size: 16px;
+                    family: $font_family !important;
+                }
+                line: {
+                    height: 26px;
+                }
+
+                //Spacing
+                padding: {
+                    bottom: 2px;
+                }
+            }
+        }
+        .footer-menu{
+
+            //Flex
+            @include flexbox();
+
+            //Spacing
+            margin: {
+                bottom: 20px;
+            }
+            
+            //Elements
+            li{
+
+                //SPaicng
+                margin: {
+                    right: 30px;
+                }
+
+                //Elements
+                a{
+
+                    //Structure
+                    display: inline-block;
+
+                    //Text
+                    font: {
+                        size: 16px;
+                        family: $font_family !important;
+                    }
+                    text: {
+                        decoration: none;
+                    }
+                }
+            }
+        }
+    }
+    .footer-bottom-row{
+
+        //Flex
+        @include flexbox();
+        @include align-items(center);
+        @include flex-wrap(wrap);
+
+        //Spacing
+        margin: {
+            top: 20px;
+        }
+
+        //Elements
+        .footer-logo{
+
+            //Structure
+            display: block;
+            width: 100%;
+
+            //Spacing
+            margin: {
+                bottom: 20px;
+            };
+
+            //Elements
+            img{
+
+                //Structure
+                display: block;
+                width: 220px;
+                height: auto;
+                margin: 0 auto;
+            }
+        }
+        .copyright-info{
+
+            //Text
+            font: {
+                size: 14px;
+            }
+            
+            a{
+
+                //Text
+                text: {
+                    decoration: none;
+                }
+            }
+        }
+        .footer-social-links{
+
+            //Structure
+            display: block;
+            width: 100%;
+
+            //Spacing
+            margin: {
+                top: 20px;
+            }
+
+            //Elements
+            .social-links{
+
+                //Flex
+                @include flexbox();
+
+                //Elements
+                li{
+
+                    //Elements
+                    a{
+
+                        //Flex
+                        @include flexbox();
+                        @include align-items(center);
+                        @include justify-content(center);
+
+                        //Structure
+                        display: block;
+                        height: 38px;;
+
+                        //General
+                        background: {
+                            color: $dark_blue;
+                        }
+
+                        //Spacing
+                        padding: 8px;
+                        margin-left: 5px;
+                        margin-right: 5px;
+
+                        //text
+                        line: {
+                            height: 1;
+                        }
+
+                        svg{
+
+                            //General
+                            fill: $white;
+
+                            //Structure
+                            width: 18px;
+                            height: 18px;
+
+                        }
+                        i{
+
+                            //General
+                            color: $white;
+
+                            //Structure
+                            width: 18px;
+                            height: 18px;
+
+                            //text
+                            font: {
+                                size: 18px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @media all and (min-width: 767px) {
+
+        //Elements
+        .footer-info {
+        
+    
+            //Elements
+            .footer-info__rows {
+    
+    
+                //Elements
+                @include list-set($i: 3, $s: 10px, $sb: 0);
+            }
+            .small-column {
+
+                //Structure
+                width: 25%;
+            }
+            .large-column {
+
+                //Structure
+                width: 35%;
+            }
+        }
+    }
+    @media all and (min-width: 1025px) {
+        
+
+        .footer-top-row {
+        
+            //Flex
+            @include flexbox();
+            @include flex-direction(row-reverse);
+            @include justify-content(space-between);
+
+            .footer-main-image {
+        
+                //Structure
+                width: 38%;
+
+                img{
+
+                    //Structure
+                    margin: 0;
+                }
+            }
+            .footer-info {
+
+                //Structure
+                width: 61%;
+
+                //Spaicng
+                margin: {
+                    top: 60px !important;
+                }
+            }
+        }
+        .footer-bottom-row{
+
+            .footer-logo {
+            
+                //Structure
+                display: inline-block;
+                width: auto;
+        
+                //Spacing
+                margin: {
+                    right: 30px;
+                    bottom: 0;
+                }
+
+                img{
+
+                    //Structure
+                    margin: 0;
+                }
+            }
+            .footer-social-links {
+
+                //Structure
+                width: auto;
+
+                //Spacing
+                padding: {
+                    left: 100px;
+                }
+                margin: {
+                    top: 0;
+                }
+            }
+        }
+    }
+}

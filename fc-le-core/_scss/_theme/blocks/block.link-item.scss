@@ -1,0 +1,101 @@
+//variables
+@use '../../_core.variables/_index.scss' as *;
+
+//Functions
+@use '../../_core.master/_index.scss' as *;
+
+.link-item {
+
+    //Position
+    position: relative;
+
+    //Structure
+    @include flexbox();
+    @include flex-direction(column);
+
+
+    //General
+    @include border-radius(15px);
+    overflow: hidden;
+
+    .link-item__image {
+
+        //Structure
+        width: 100%;
+        aspect-ratio: 1 / 1;
+
+        //General
+        @include bgCover();
+    }
+
+    .link-item__title {
+
+        //FLex
+        @include flexbox();
+        @include align-items(center);
+        @include justify-content(space-between);
+        flex:1;
+
+        //Spacing
+        margin: {
+            top: 0;
+        }
+
+        //General
+        overflow: hidden;
+        border: 2px solid $dark_blue;
+
+        background: {
+            color: $dark_blue;
+        } 
+        border: {
+            bottom: {
+                left: {
+                    radius: 12px;
+                }
+                right: {
+                    radius: 12px;
+                }
+            }
+        }
+
+        //Text
+        color: $white;
+
+        font: {
+            weight: $font_weight_semi_bold;
+        }
+
+        //Spacing
+        padding: {
+            left: 20px;
+            right: 20px;
+            top: 30px;
+            bottom: 30px;
+        }
+
+        i {
+
+            //Text
+            color: $gold;
+        }
+    }
+
+    &:hover {
+
+        .link-item__title {
+
+            //General
+            background: {
+                color: $white;
+            }
+
+            border: {
+                color: $gold;
+            }
+
+            //Text
+            color: $dark_blue !important;
+        }
+    }
+}

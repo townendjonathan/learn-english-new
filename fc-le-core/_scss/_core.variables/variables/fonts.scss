@@ -1,0 +1,80 @@
+//Fonts
+$font_family: var(--wp--preset--font-family--main-font);
+$font_family_italic : $font_family;
+$font_family_title :var(--wp--preset--font-family--title-font);
+
+//Font Weight
+$font_weight_extra_light : var(--wp--custom--typography--font-weight--extra-light);
+$font_weight_light : var(--wp--custom--typography--font-weight--light);
+$font_weight : var(--wp--custom--typography--font-weight--regular);
+$font_weight_medium : var(--wp--custom--typography--font-weight--medium);
+$font_weight_semi_bold : var(--wp--custom--typography--font-weight--semi-bold);
+$font_weight_bold : var(--wp--custom--typography--font-weight--bold);
+$font_weight_extra_bold : var(--wp--custom--typography--font-weight--extra-bold);
+$font_weight_black : var(--wp--custom--typography--font-weight--black);
+$main_font_weight : $font_weight;
+
+//FOnt Size
+
+
+
+$legal_font_size: #{'clamp(12px,0.925vw,18px)'};
+
+$admin_base_font_size: #{clamp(18px, 1vw, 25px)};
+
+:root {
+
+
+    // //Base font size0
+    @media (max-width: 1450px) {
+        --wp--preset--font-size--tiny-text: 12px; //12px
+        --wp--preset--font-size--extra-small-text: 15px; //16px
+        --wp--preset--font-size--small-text: 16px; //18px
+        --wp--preset--font-size--standard-text: 18px; //20px
+        --wp--preset--font-size--min-title: 20px; //22px
+        --wp--preset--font-size--quote-text: 22px; //25px
+        --wp--preset--font-size--general-text: 24px; //28px
+        --wp--preset--font-size--large-text: 26px; //30px
+        --wp--preset--font-size--small-title: 35px; //38px
+        --wp--preset--font-size--mid-title: 40px; //46px
+        --wp--preset--font-size--large-title: 45px; //54px
+        --wp--preset--font-size--big-title: 60px; //66px
+        --wp--preset--font-size--huge-title: 70px; //88px
+    }
+    @media (max-width: 800px) {
+        --wp--preset--font-size--tiny-text: 12px; //12px
+        --wp--preset--font-size--extra-small-text: 13px; //16px
+        --wp--preset--font-size--small-text: 15px; //18px
+        --wp--preset--font-size--standard-text: 17px; //20px
+        --wp--preset--font-size--min-title: 18px; //22px
+        --wp--preset--font-size--quote-text: 20px; //25px
+        --wp--preset--font-size--general-text: 22px; //28px
+        --wp--preset--font-size--large-text: 24px; //30px
+        --wp--preset--font-size--small-title: 30px; //38px
+        --wp--preset--font-size--mid-title: 35px; //46px
+        --wp--preset--font-size--large-title: 40px; //54px
+        --wp--preset--font-size--big-title: 50px; //66px
+        --wp--preset--font-size--huge-title: 60px; //88px
+    }
+    @media (max-width: 550px) {
+
+        --wp--preset--font-size--tiny-text: 11px; //12px
+        --wp--preset--font-size--extra-small-text: 12px; //16px
+        --wp--preset--font-size--small-text: 13px; //18px
+        --wp--preset--font-size--standard-text: 16px; //20px
+        --wp--preset--font-size--min-title: 17px; //22px
+        --wp--preset--font-size--quote-text: 18px; //25px
+        --wp--preset--font-size--general-text: 20px; //28px
+        --wp--preset--font-size--large-text: 22px; //30px
+        --wp--preset--font-size--small-title: 25px; //38px
+        --wp--preset--font-size--mid-title: 30px; //46px
+        --wp--preset--font-size--large-title: 35px; //54px
+        --wp--preset--font-size--big-title: 40px; //66px
+        --wp--preset--font-size--huge-title: 50px; //88px
+        
+    }
+}
+
+//Line Heights
+$title_line_height : var(--wp--custom--typography--line-height--title);
+$body_line_height : var(--wp--custom--typography--line-height--main);

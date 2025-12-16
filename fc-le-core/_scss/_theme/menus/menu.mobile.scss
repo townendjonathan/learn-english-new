@@ -1,0 +1,215 @@
+//variables
+@use '../../_core.variables/_index.scss' as *;
+
+//Functions
+@use '../../_core.master/_index.scss' as *;
+
+.mobile-menu {
+
+    //Position
+    position: fixed;
+    top: 0;
+    right: -100%;
+    z-index: 100000;
+
+    //Structure
+    width: 100%;
+    height: 100%;
+
+    //General
+    overflow: scroll; 
+    background-color: #dfe6e9;
+
+    //SPacing
+    padding: {
+        top: 85px;
+    }
+
+    //Elements
+    >ul {
+
+        //Structure
+        width: 100%;
+
+        //Elements
+        >li {
+
+            //text
+            line: {
+                height: 1em;
+            }
+
+            //General
+            border: {
+                bottom: 3px solid $white;
+            }
+
+            //Elements
+            i {
+
+                //Structure
+                width: 15%;
+
+                //Text
+                text: {
+                    align: right;
+                }
+                color: $red;
+
+                //Spacing
+                padding: 0 20px;
+            }
+            span {
+
+                //Structure
+                display: inline-block;
+                width: 85%;
+
+                //Spacing
+                padding: 0 20px;
+
+            }
+            a {
+
+                //Structure
+                display: block;
+
+                //General
+                @include standardTrans(color);
+
+                //Text
+                line: {
+                    height: 1em;
+                }
+                text: {
+                    decoration: none;
+                }
+                font: {
+                    weight: $font_weight_medium;
+                    family: $font_family_title;
+                    size: 20px;
+                }
+                line: {
+                    height: 3;
+                }
+
+                //States
+                &.with-child {
+
+                    //Position
+                    position: relative;
+
+                    //Spacing
+                    padding: {
+                        right: 50px;
+                    }
+
+                    img {
+
+                        //Position
+                        position: absolute;
+                        right: 0;
+                        @include topCenter();
+
+                        //Structure
+                        width: 25px;
+                        height: auto;
+                    }
+                }
+                &.open-days{
+
+                    //General
+                    background: {
+                        color: $red;
+                    }
+
+                    //Text
+                    color: $white;
+
+                    //Spacing
+                    padding: 0 20px;
+                }
+            }
+            .sub-menu {
+
+                //Structure
+                display: none;
+
+                //Elements
+                li {
+
+                    //Spacing
+                    margin: {
+                        top: 5px;
+                        bottom: 0px;
+                    }
+
+                    //Elements
+                    a {
+
+                        //Spacing
+                        margin: {
+                            top: 0;
+                            bottom: 20px;
+                        }
+                        padding: 0 20px;
+
+                        //Text
+                        font: {
+                            size: 18px;
+                            weight: $font_weight_medium;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    nav {
+
+        //Structyure
+        width: 100%;
+    }
+
+    @media(max-width: $menu-change-w) {
+
+        //Flex
+        @include flexbox();
+        @include flex-direction(column);
+        @include align-items(center);
+    }
+}
+
+.hamburger {
+
+
+    //Structure
+    height: 15px !important;
+    display: block;
+
+    .home &{
+
+        .hamburger-inner{
+            
+            //General
+            background: {
+                color: $white;
+            }
+
+            &:before,
+            &:after {
+
+                //General
+                background: {
+                    color: $white;
+                }
+            }
+        }
+    }
+
+    @media all and (min-width: $menu-change-w) {
+
+        //Structure
+        display: none !important;
+    }
+}

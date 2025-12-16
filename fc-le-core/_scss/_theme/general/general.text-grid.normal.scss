@@ -1,0 +1,128 @@
+//variables
+@use '../../_core.variables/_index.scss' as *;
+
+//Functions
+@use '../../_core.master/_index.scss' as *;
+
+//Elements
+.text-grid-content {
+
+    //Flex
+    @include flexbox();
+    @include flex-wrap(wrap);
+
+    //Spacing
+    margin: {
+        bottom: 30px;
+    }
+
+    //States
+    >* {
+
+        //General
+        border: 1px solid #c9c9c9;
+        border-left: 0;
+        border-top: 1px solid #c9c9c9;
+        padding-bottom: 20px;
+        padding-top: 25px;
+        padding-left: 20px;
+        padding-right: 20px;
+
+        //Structure
+        width: 50%;
+
+        &:nth-child(2n),
+        &:last-child {
+            border-right: 0;
+        }
+    }
+
+    .text-grid-content__label {
+
+        //Structure
+        display: block;
+
+        //Text
+        font: {
+            size: var(--wp--preset--font-size--standard-text);
+            weight: $font_weight_semi_bold;
+        }
+    }
+
+    .text-grid-content__value {
+
+        //Structure
+        display: block;
+
+        //Text
+        font: {
+            size: var(--wp--preset--font-size--large-text);
+            weight: $font_weight_bold;
+        }
+
+        //Spacing
+        padding: {
+            bottom: 30px;
+        }
+    }
+
+    .text-grid-content__detail {
+
+        //Structure
+        display: block;
+
+        // Spacing
+        padding-bottom: 0;
+
+        //Text
+        font: {
+            size: var(--wp--preset--font-size--small-text);
+        }
+    }
+
+    >*:nth-child(n+3) {
+        border-top: 0;
+    }
+}
+
+@media all and (min-width: 950px) {
+
+    .text-grid-content {
+
+        //States
+        >* {
+
+            //General
+            border: 1px solid #c9c9c9;
+            border-left: 0;
+            border-top: 1px solid #c9c9c9;
+            padding-bottom: 20px;
+            padding-top: 25px;
+            padding-left: 20px;
+            padding-right: 20px;
+
+            //Structure
+            width: 25%;
+
+
+            &:nth-child(2n),
+            &:last-child {
+                border-right: 1px solid #c9c9c9;
+            }
+
+            &:nth-child(4n),
+            &:last-child {
+                border-right: 0;
+            }
+        }
+
+        >*:nth-child(n+5) {
+            border-top: 0;
+        }
+
+        >*:nth-child(3),
+        >*:nth-child(4) {
+            border-top: 1px solid #c9c9c9;
+        }
+    }
+}

@@ -1,0 +1,72 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "fc-block/fc-core-footer",
+	"version": "0.1.1",
+	"title": "Footer core",
+	"category": "fc-theme-settings",
+	"icon": "editor-justify",
+	"description": "Footer",
+	"supports": {
+		"html": false,
+		"color": {
+			"text": true,
+			"background": false,
+			"gradients": false
+		}
+	},
+	"textdomain": "fc-core-footer",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"attributes": {
+		"imageURL": {
+			"type": "string"
+		},
+		"imageID": {
+			"type": "number"
+		},
+		"imageAlt": {
+			"type": "string"
+		},
+		"imageWidth": {
+			"type": "number"
+		},
+		"imageHeight": {
+			"type": "number"
+		},
+		"imageHeightSet": {
+			"type": "string",
+			"default": "regular"
+		},
+		"mobileImageURL": {
+			"type": "string"
+		},
+		"mobileImageID": {
+			"type": "number"
+		},
+		"mobileImageAlt": {
+			"type": "string"
+		},
+		"mobileImageWidth": {
+			"type": "number"
+		},
+		"mobileImageHeight": {
+			"type": "number"
+		},
+		"backgroundColor": {
+			"type": "string",
+			"default": "transparent"
+		},
+		"preview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"viewportWidth": 1500,
+		"attributes": {
+			"preview": true
+		}
+	}
+}

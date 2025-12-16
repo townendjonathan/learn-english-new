@@ -1,0 +1,255 @@
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+@use '../../../base/scss/base-style.scss' as *;
+
+$blockName: 'wp-block-fc-block-fc-video';
+
+.#{$blockName} {
+
+    //Position
+    position: relative;
+
+    //Spacing
+    margin: 0 auto;
+
+    //Elements
+    .video-container{
+
+        //Position
+        position: relative;
+        
+        //Structure
+        aspect-ratio: 16/9;
+        width: 100%;
+        height: 100%;
+
+        //General
+        border-radius: 15px;
+        border: 3px solid $white;
+        overflow: hidden;
+        // border: {
+        //     bottom: {
+        //         right: {
+        //             radius: $border_widthL;
+        //         }
+        //     }
+        // }
+
+        //Spacing
+        margin: 0 auto;
+
+        //Elements
+        .video-image{
+
+            //Position
+            position: absolute;
+            top: 0;
+            left: 0;
+
+            //Structure
+            width: 100%;
+            height: 100%;
+
+            //General
+            pointer-events: none;
+            @include bgCover();
+        }
+        >.play-pause {
+    
+            //Position
+            position: absolute;
+            top: 0;
+            left: 0;
+
+            //Structure
+            width: 100%;
+            height: 100%;
+
+            //General
+            background-color: transparent;
+            
+            
+            //Elements
+            span{
+
+                //Position
+                position: absolute;
+                left: 0px;
+                bottom: 0px;
+                z-index: 1;
+            
+                //General
+                border: {
+                    bottom: {
+                        left: {
+                            radius: 12px;
+                        }
+            
+                        ;
+                    }
+                }
+                background: {
+                    color: $red;
+                }
+            
+                cursor: pointer;
+                border: 0;
+            
+                //Structure
+                width: 75px;
+                height: 75px;
+            }
+            i{
+
+                //Position
+                position: absolute;
+                @include topLeftCenter();
+
+                //text
+                font: {
+                    size: 40px;
+                }
+                color: $white;
+            }
+        }
+        iframe,video,.vimeo-video{
+
+            //Structure
+            width: 100%;
+            height: 100%;
+        }
+        .play-button{
+
+            &.playing{
+
+                //Structure
+                display: none;
+            }
+        }
+
+        //States
+        &.youtube-short{
+
+            //Structure
+            aspect-ratio: 9/16;
+        }
+    }
+    .video-text{
+
+        //Spacing
+        padding: 20px;
+
+        //General
+        background-color: $white;
+    }
+    .video-controls {
+
+        //Position
+        position: absolute;
+        bottom: 0;
+        right: 0;
+
+        //Flex
+        @include flexbox();
+
+        //Elements
+        button {
+
+            //Position
+            position: relative;
+
+            //Structure
+            width: #{'clamp(30px,2.777vw,60px)'};
+            height: #{'clamp(30px,2.777vw,60px)'};
+
+            //General
+            cursor: pointer;
+            border: 0;
+            background: {
+                color: $dark_blue;
+            }
+            overflow: hidden;
+            border: {
+                bottom: {
+                    right: {
+                        radius: $border_widthL;
+                    }
+                }
+            }
+
+            //Elements
+            img {
+
+                //Position
+                position: absolute;
+                @include topLeftCenter();
+
+                //Structure
+                max-width: 70%;
+                max-height: 70%;
+            }
+
+            .muted-speaker {
+
+                //Structure
+                display: none;
+                width: 50%;
+            }
+
+            .pause-icon {
+
+                //Structure
+                display: none;
+            }
+
+            .play-icon {
+
+                //Structure
+                width: 40%;
+            }
+
+            &.muted {
+
+                //Elements
+                .muted-speaker {
+
+                    //Structure
+                    display: block;
+                }
+
+                .speaker-image {
+
+                    //Structure
+                    display: none;
+                }
+            }
+
+            &.playing {
+
+                //Elements
+                .play-icon {
+
+                    //Structure
+                    display: none;
+                }
+
+                .pause-icon {
+
+                    //Structure
+                    display: block;
+                }
+            }
+
+            //States
+            &:not(:last-of-type) {
+
+                //Structure
+                margin-right: $border_widthL;
+            }
+        }
+    }
+}

@@ -1,0 +1,35 @@
+@use '../../base/scss/base-style.scss' as *;
+
+//List styles
+.list--ticks{
+
+    //Spacing
+    padding: {
+        left: 0px !important;
+    }
+}
+.list--ticks li {
+
+    //Elements
+    position: relative;
+    list-style: none;
+
+    //Elements
+    >div{
+
+        //Structure
+        display: inline-block;
+    }
+}
+
+.list--ticks li:before {
+
+    //Structure
+    display: inline-block;
+    content: "\f00c";
+    font-family: "Font Awesome 6 Pro", "Font Awesome 6 Free", "FontAwesome", serif;
+    font-weight: 700;
+    margin-right: .9em;
+    margin-top: 2px;
+    left: 0;
+}

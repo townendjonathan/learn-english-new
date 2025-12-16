@@ -1,0 +1,172 @@
+//variables
+@use '../_core.variables/_index.scss' as *;
+
+//Functions
+@use '../_core.master/_index.scss' as *;
+
+/* 
+	Created by Feel Created Ltd. 
+	© Copyright Feel Created Ltd 2018. All Rights Reserved
+*/
+//General
+body{
+
+	//Position
+	position: relative;
+
+}
+.hide{
+	display:none;	
+}
+
+//Margins & Padding
+
+
+//Links
+.full-link{
+
+	//Positioning
+	position: absolute; 
+	top:0; left:0;
+	z-index:9;
+
+	//Structure
+	width:100%; 
+	height:100%;
+	overflow: hidden;
+	
+	//Text
+	text: {
+		indent:-9999px;
+	}
+
+	//General
+	background:url('../../../assets/theme/images/general/full-link.png') 0 0;
+} 
+
+//Spacing
+.no-marg{
+	//Spacing
+	margin: 0;
+}
+
+//FlexClasses
+.flexbox,.inline-flexbox{
+
+	//Structure
+	@include flexbox();
+
+
+	//States
+	&.flex-wrap{
+		@include flex-wrap(wrap);
+	}
+	&.flex-center{
+		@include justify-content(center);
+	}
+	&.flex-start{
+		@include justify-content(flex-start);
+	}
+	&.flex-end{
+		@include justify-content(flex-end); 
+	}
+	&.flex-space-between{
+		@include justify-content(space-between); 
+	}
+	&.flex-space-around{
+		@include justify-content(space-around); 
+	}
+	&.flex-space-evenly{
+		@include justify-content(space-evenly); 
+	}
+
+	//Align Items
+	&.align-items-start{
+		@include align-items(flex-start);
+	}
+	&.align-items-end{
+		@include align-items(flex-end);
+	}
+	&.align-items-center{
+		@include align-items(center);
+	}
+	&.align-items-stretch{
+		@include align-items(stretch);
+
+		//Elements
+		.flex-balance{
+
+			//Elements
+			>div{
+
+				//Structure
+				height: 100% !important;
+			}
+		}
+	}
+	&.align-items-baseline{
+		@include align-items(baseline);
+	}
+
+	//Align content
+	&.align-content-start{
+		@include align-content(flex-start);
+	}
+	&.align-content-end{
+		@include align-content(flex-end);
+	}
+	&.align-content-center{
+		@include align-content(center);
+	}
+	&.align-content-stretch{
+		@include align-content(stretch);
+	}
+	&.align-content-space-between{
+		@include align-content(space-between);
+	}
+	&.align-content-space-around{
+		@include align-content(space-around);
+	}
+}
+
+.no-flex{
+
+	//Structure
+	display: block !important;
+
+	.components-custom-select-control{
+
+		//Spacing
+		margin: {
+			bottom: #{'clamp(15px,1vw,30px)'};
+		}
+	}
+}
+
+//Align Self
+.align-self-start{
+	@include align-self(flex-start);
+}
+.align-self-end{
+	@include align-self(flex-end);
+}
+.align-self-center{
+	@include align-self(center);
+}
+.align-self-baseline{
+	@include align-self(baseline);
+}
+.align-self-stretch{
+	@include align-self(stretch);
+}
+.inline-flexbox{
+	//General
+	@include inline-flex();
+}
+
+//Row Reverse
+.row-reverse{
+
+	//General
+	@include flex-direction(row-reverse);
+}

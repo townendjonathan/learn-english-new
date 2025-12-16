@@ -1,0 +1,101 @@
+/**
+ * The following styles get applied inside the editor only.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+@use '../../../base/scss/base-style.scss' as *;
+@use "../../../_scss/_core.variables/variables/fonts" as *;
+
+.wp-block-fc-block-fc-button-inner {
+
+    //Elements
+    p {
+
+        //Structure
+        display: inline-block;
+    
+        //Spacing
+        padding: {
+            bottom: 0 !important;
+        }
+
+        //text
+        line: {
+            height: 1em;
+        }
+    }
+    .components-base-control{
+
+        //Structure
+        height: auto;
+    
+        min: {
+            height: auto;
+        }
+    
+        width: auto;
+    
+        min: {
+            width: auto;
+        }
+
+        .components-base-control__field{
+
+            //Structure
+            height: auto;
+        
+            min: {
+                height: auto;
+            }
+        
+            width: auto;
+        
+            min: {
+                width: auto;
+            }
+
+            //Spacing
+            margin: {
+                bottom: 0;
+            }
+            .components-text-control__input {
+
+                -webkit-appearance: none !important;
+                    -moz-appearance: none !important;
+                    appearance: none !important;
+
+                //Structure
+                height: auto !important;
+                min: {
+                    height: auto !important;
+                }
+                width: auto !important;
+                min: {
+                    width: auto !important;
+                }
+                max-width: none !important;
+
+                //General
+                background: {
+                    color: transparent;
+                }
+                border: 0;
+
+                //Spacing
+                padding: 0 !important;
+
+                //Tetx
+                font: {
+                    size: var(--wp--preset--font-size--standard-text); ;
+                }
+            }
+        }
+    }
+    
+}

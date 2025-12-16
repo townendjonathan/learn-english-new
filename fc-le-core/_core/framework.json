@@ -1,0 +1,904 @@
+{
+    "classes": {
+        "Helpers": {
+            "plugin_file": "Helpers",
+            "class_call": false
+        },
+        "Options": {
+            "plugin_file": "Options",
+            "class_call": true
+        },
+        "Admin": {
+            "plugin_file": "Admin",
+            "class_call": true
+        },
+        "Meta": {
+            "plugin_file": "Admin",
+            "class_call": true
+        },
+        "Theme_Rest": {
+            "plugin_file": "Theme_Rest",
+            "class_call": true
+        },
+        "Theme_Ajax": {
+            "plugin_file": "Theme_Ajax",
+            "class_call": true
+        },
+        "Theme": {
+            "plugin_file": "Theme",
+            "class_call": true
+        }
+    },
+    "post_types": {
+        "FAQ": {
+            "type_reference": "faq",
+            "label": "FAQ",
+            "label_plural": "FAQs",
+            "slug": "frequently-asked-questions",
+            "is_public": false,
+            "has_archive": false,
+            "exclude_from_search": true,
+            "gutenberg": true,
+            "supports": {
+                "title": true,
+                "editor": true,
+                "custom-fields": true
+            },
+            "menu_position": 46,
+            "dashicon": "dashicons-lightbulb",
+            "taxonomies": {
+                "Group": {
+                    "taxonomy": "faq_groups",
+                    "label": "FAQ Group",
+                    "label_plural": "FAQ Groups",
+                    "hierarchical": false,
+                    "gutenberg": true,
+                    "show_admin_column": true
+                },
+                "Display": {
+                    "taxonomy": "faq_displays",
+                    "label": "FAQ Display",
+                    "label_plural": "FAQ Displays",
+                    "hierarchical": false,
+                    "gutenberg": true,
+                    "show_admin_column": true
+                },
+                "Collective": {
+                    "taxonomy": "faq_collectives",
+                    "label": "FAQ Collective",
+                    "label_plural": "FAQ Collectives",
+                    "hierarchical": false,
+                    "gutenberg": true,
+                    "show_admin_column": true
+                }
+            }
+        },
+        "course": {
+            "type_reference": "course",
+            "label": "Course",
+            "label_plural": "Courses",
+            "slug": "courses",
+            "is_public": true,
+            "has_archive": true,
+            "exclude_from_search": false,
+            "gutenberg": true,
+            "supports": {
+                "title": true,
+                "editor": true,
+                "custom-fields": true
+            },
+            "show_in_rest": true,
+            "menu_position": 41,
+            "dashicon": "dashicons-welcome-learn-more",
+            "meta_fields": {
+                "Course_Start": {
+                    "key": "themeMeta_Course_Start",
+                    "type": "string",
+                    "default": ""
+                },
+                "Course_Length": {
+                    "key": "themeMeta_Course_Length",
+                    "type": "string",
+                    "default": ""
+                },
+                "UCAS_Code": {
+                    "key": "themeMeta_Course_UCASCode",
+                    "type": "string",
+                    "default": ""
+                },
+                "Institution_Code": {
+                    "key": "themeMeta_Course_InstitutionCode",
+                    "type": "string",
+                    "default": ""
+                },
+                "KIS_ID": {
+                    "key": "themeMeta_Course_KISID",
+                    "type": "string",
+                    "default": ""
+                },
+                "KIS_Mode": {
+                    "key": "themeMeta_Course_KISMode",
+                    "type": "string",
+                    "default": "FullTime"
+                },
+                "Campus_ID": {
+                    "key": "themeMeta_Course_CampusID",
+                    "type": "string",
+                    "default": ""
+                },
+                "Related_Course_IDs": {
+                    "key": "themeMeta_Course_RelatedCourseIDs",
+                    "type": "string",
+                    "default": ""
+                },
+                "Course_Button_Text": {
+                    "key": "themeMeta_Course_ButtonText",
+                    "type": "string",
+                    "default": ""
+                },
+                "Course_Button_URL": {
+                    "key": "themeMeta_Course_ButtonURL",
+                    "type": "string",
+                    "default": ""
+                },
+                "Banner_ImageID": {
+                    "key": "themeMeta_Course_Banner_ImageID",
+                    "type": "string",
+                    "default": ""
+                },
+                "Banner_ImageURL": {
+                    "key": "themeMeta_Course_Banner_ImageURL",
+                    "type": "string",
+                    "default": ""
+                },
+                "Banner_Layout": {
+                    "key": "themeMeta_Course_Banner_Layout",
+                    "type": "string",
+                    "default": "standard"
+                },
+                "Thin_Layout": {
+                    "key": "themeMeta_Course_Thin_Layout",
+                    "type": "string",
+                    "default": "standard"
+                },
+                "Banner_OverrideTitle": {
+                    "key": "themeMeta_Course_Banner_OverrideTitle",
+                    "type": "string",
+                    "default": ""
+                },
+                "Banner_PositioningTitle": {
+                    "key": "themeMeta_Course_Banner_PositioningTitle",
+                    "type": "string",
+                    "default": ""
+                },
+                "Banner_OtherText": {
+                    "key": "themeMeta_Course_Banner_OtherText",
+                    "type": "string",
+                    "default": ""
+                },
+                "Banner_OtherList": {
+                    "key": "themeMeta_Course_Banner_OtherList",
+                    "type": "string",
+                    "default": ""
+                },
+                "Banner_ButtonText": {
+                    "key": "themeMeta_Course_Banner_ButtonText",
+                    "type": "string",
+                    "default": ""
+                },
+                "Banner_ButtonURL": {
+                    "key": "themeMeta_Course_Banner_ButtonURL",
+                    "type": "string",
+                    "default": ""
+                },
+                "Stats_Show": {
+                    "key": "themeMeta_Course_Stats_Show",
+                    "type": "string",
+                    "default": "show"
+                },
+                "Stats_Data": {
+                    "key": "themeMeta_Course_Stats",
+                    "type": "string",
+                    "default": ""
+                }
+            },
+            "taxonomies": {
+                "Learning Level": {
+                    "taxonomy": "learning_level",
+                    "label": "Learning Level",
+                    "label_plural": "Learning Levels",
+                    "hierarchical": false,
+                    "gutenberg": true,
+                    "show_admin_column": true
+                },
+                "Department": {
+                    "taxonomy": "department",
+                    "label": "Department",
+                    "label_plural": "Departments",
+                    "hierarchical": false,
+                    "gutenberg": true,
+                    "show_admin_column": true
+                },
+                "Qualification": {
+                    "taxonomy": "qualification",
+                    "label": "Qualification",
+                    "label_plural": "Qualifications",
+                    "hierarchical": false,
+                    "gutenberg": true,
+                    "show_admin_column": true
+                },
+                "Study Mode": {
+                    "taxonomy": "study_mode",
+                    "label": "Study Mode",
+                    "label_plural": "Study Modes",
+                    "hierarchical": false,
+                    "gutenberg": true,
+                    "show_admin_column": true
+                },
+                "Award": {
+                    "taxonomy": "award",
+                    "label": "Award",
+                    "label_plural": "Awards",
+                    "hierarchical": false,
+                    "gutenberg": true,
+                    "show_admin_column": true
+                },
+                "Subject": {
+                    "taxonomy": "course_subject",
+                    "label": "Subject",
+                    "label_plural": "Subjects",
+                    "hierarchical": false,
+                    "gutenberg": true,
+                    "show_admin_column": true
+                }
+            }
+        },
+        "people": {
+            "type_reference": "people",
+            "label": "People",
+            "label_plural": "People",
+            "slug": "people",
+            "is_public": true,
+            "has_archive": true,
+            "exclude_from_search": false,
+            "gutenberg": true,
+            "supports": {
+                "title": true,
+                "editor": true,
+                "custom-fields": true
+            },
+            "menu_position": 42,
+            "dashicon": "dashicons-nametag",
+            "meta_fields": {
+                "JobTitle": {
+                    "key": "themeMeta_peopleJobTitle",
+                    "type": "string",
+                    "default": ""
+                },
+                "firstName": {
+                    "key": "themeMeta_peopleFirstName",
+                    "type": "string",
+                    "default": ""
+                },
+                "lastName": {
+                    "key": "themeMeta_peopleLastName",
+                    "type": "string",
+                    "default": ""
+                },
+                "peopleSnippet": {
+                    "key": "themeMeta_peopleSnippet",
+                    "type": "string",
+                    "default": ""
+                },
+                "peopleEmail": {
+                    "key": "themeMeta_peopleEmail",
+                    "type": "string",
+                    "default": ""
+                },
+                "peoplePhone": {
+                    "key": "themeMeta_peoplePhone",
+                    "type": "string",
+                    "default": ""
+                },
+                "chiPrintsURL": {
+                    "key": "themeMeta_people_chiPrintsURL",
+                    "type": "string",
+                    "default": ""
+                }
+            },
+            "taxonomies": {
+                "Team": {
+                    "taxonomy": "team",
+                    "label": "Team",
+                    "label_plural": "Teams",
+                    "hierarchical": false,
+                    "gutenberg": true,
+                    "show_admin_column": true
+                },
+                "Course_Team": {
+                    "taxonomy": "course_team",
+                    "label": "Course Team",
+                    "label_plural": "Course Teams",
+                    "hierarchical": false,
+                    "gutenberg": true,
+                    "show_admin_column": true
+                }
+            },
+            "registered_taxonomies": {
+                "department": "department"
+            }
+        },
+        "news": {
+            "type_reference": "news",
+            "label": "News",
+            "label_plural": "News",
+            "slug": "news",
+            "is_public": true,
+            "has_archive": true,
+            "exclude_from_search": false,
+            "gutenberg": true,
+            "supports": {
+                "title": true,
+                "editor": true,
+                "custom-fields": true
+            },
+            "menu_position": 43,
+            "dashicon": "dashicons-megaphone",
+            "meta_fields": {
+            },
+            "taxonomies": {
+                "News_Type": {
+                    "taxonomy": "news_type",
+                    "label": "News Type",
+                    "label_plural": "News Types",
+                    "hierarchical": false,
+                    "gutenberg": true,
+                    "show_admin_column": true
+                }
+            }
+        },
+        "event": {
+            "type_reference": "event",
+            "label": "Event",
+            "label_plural": "Events",
+            "slug": "events",
+            "is_public": true,
+            "has_archive": true,
+            "exclude_from_search": false,
+            "gutenberg": true,
+            "supports": {
+                "title": true,
+                "editor": true,
+                "custom-fields": true
+            },
+            "menu_position": 44,
+            "dashicon": "dashicons-calendar-alt",
+            "meta_fields": {
+                "Start_Date": {
+                    "key": "themeMeta_Event_Date",
+                    "type": "string",
+                    "default": ""
+                },
+                "Start_Time": {
+                    "key": "themeMeta_Event_Time",
+                    "type": "string",
+                    "default": ""
+                },
+                "Start_Time_FullFormat": {
+                    "key": "themeMeta_Event_TimeFullFormat",
+                    "type": "string",
+                    "default": ""
+                },
+                "End_Date": {
+                    "key": "themeMeta_Event_EndDate",
+                    "type": "string",
+                    "default": ""
+                },
+                "End_Time": {
+                    "key": "themeMeta_Event_EndTime",
+                    "type": "string",
+                    "default": ""
+                },
+                "End_Time_FullFormat": {
+                    "key": "themeMeta_Event_EndTimeFullFormat",
+                    "type": "string",
+                    "default": ""
+                },
+                "Event_Venue": {
+                    "key": "themeMeta_Event_Venue",
+                    "type": "string",
+                    "default": ""
+                },
+                "Event_URL": {
+                    "key": "themeMeta_Event_URL",
+                    "type": "string",
+                    "default": ""
+                }
+            },
+            "taxonomies": {
+                "Event_Category": {
+                    "taxonomy": "event_category",
+                    "label": "Event Category",
+                    "label_plural": "Event Categories",
+                    "hierarchical": false,
+                    "gutenberg": true,
+                    "show_admin_column": true
+                }
+            }
+        },
+        "event_venue": {
+            "type_reference": "event_venue",
+            "label": "Events Venue",
+            "label_plural": "Events Venues",
+            "slug": "venues",
+            "is_public": true,
+            "has_archive": false,
+            "exclude_from_search": false,
+            "gutenberg": true,
+            "supports": {
+                "title": true,
+                "editor": true,
+                "custom-fields": true
+            },
+            "menu_position": 45,
+            "dashicon": "dashicons-location",
+            "meta_fields": {
+                "Venue_Address": {
+                    "key": "themeMeta_Venue_Address",
+                    "type": "string",
+                    "default": ""
+                },
+                "Venue_Phone": {
+                    "key": "themeMeta_Venue_Phone",
+                    "type": "string",
+                    "default": ""
+                },
+                "Venue_Website": {
+                    "key": "themeMeta_Venue_Website",
+                    "type": "string",
+                    "default": ""
+                }
+            },
+            "taxonomies": {
+            }
+        },
+        "campus": {
+            "type_reference": "campus",
+            "label": "Campus",
+            "label_plural": "Campuses",
+            "slug": "campuses",
+            "is_public": false,
+            "has_archive": false,
+            "exclude_from_search": true,
+            "gutenberg": true,
+            "supports": {
+                "title": true,
+                "editor": true,
+                "custom-fields": true
+            },
+            "menu_position": 52,
+            "admin_sub_menu": "global-courses",
+            "dashicon": "dashicons-location-alt",
+            "meta_fields": {
+                "Campus_Directions": {
+                    "key": "themeMeta_Campus_Directions",
+                    "type": "string",
+                    "default": ""
+                },
+                "Campus_information": {
+                    "key": "themeMeta_Campus_information",
+                    "type": "string",
+                    "default": ""
+                },
+                "Campus_ImageID": {
+                    "key": "themeMeta_Campus_ImageID",
+                    "type": "string",
+                    "default": ""
+                },
+                "Campus_ImageURL": {
+                    "key": "themeMeta_Campus_ImageURL",
+                    "type": "string",
+                    "default": ""
+                },
+                "Campus_Features": {
+                    "key": "themeMeta_Campus_Features",
+                    "type": "array",
+                    "options": [
+                        "Feature 1",
+                        "Feature 2",
+                        "Feature 3"
+                    ],
+                    "default": []
+                }
+            },
+            "taxonomies": {
+            },
+            "registered_taxonomies": {
+                "course_subject": "Subjects"
+            }
+        },
+        "modules": {
+            "type_reference": "course_modules",
+            "label": "Course Modules",
+            "label_plural": "Course Modules",
+            "slug": "course-modules",
+            "is_public": false,
+            "has_archive": false,
+            "exclude_from_search": true,
+            "gutenberg": true,
+            "supports": {
+                "title": true,
+                "editor": true,
+                "custom-fields": true
+            },
+            "menu_position": 52,
+            "admin_sub_menu": "global-courses",
+            "dashicon": "dashicons-book-alt",
+            "meta_fields": {
+                "module_optional": {
+                    "key": "themeMeta_CourseModule_ModuleOptional",
+                    "type": "string",
+                    "default": "default"
+                },
+                "module_code": {
+                    "key": "themeMeta_CourseModule_ModuleCode",
+                    "type": "string",
+                    "default": ""
+                }
+            },
+            "taxonomies": {
+            },
+            "registered_taxonomies": {
+            }
+        },
+        "fees": {
+            "type_reference": "tuition_fees",
+            "label": "Tuition Fees",
+            "label_plural": "Tuition Fees",
+            "slug": "tuition-fees",
+            "is_public": false,
+            "has_archive": false,
+            "exclude_from_search": true,
+            "gutenberg": true,
+            "supports": {
+                "title": true,
+                "editor": true,
+                "custom-fields": true
+            },
+            "menu_position": 52,
+            "admin_sub_menu": "global-courses",
+            "dashicon": "dashicons-money",
+            "meta_fields": {
+            },
+            "taxonomies": {
+            },
+            "registered_taxonomies": {
+            }
+        },
+        "entry_reqs": {
+            "type_reference": "entry_reqs",
+            "label": "Entry Req",
+            "label_plural": "Entry Reqs",
+            "slug": "entry-requirements",
+            "is_public": false,
+            "has_archive": false,
+            "exclude_from_search": true,
+            "gutenberg": true,
+            "supports": {
+                "title": true,
+                "editor": true,
+                "custom-fields": true
+            },
+            "menu_position": 52,
+            "admin_sub_menu": "global-courses",
+            "dashicon": "dashicons-yes",
+            "meta_fields": {
+            },
+            "taxonomies": {
+            },
+            "registered_taxonomies": {
+            }
+        },
+        "open_event": {
+            "type_reference": "open_event",
+            "label": "Open Event",
+            "label_plural": "Open Events",
+            "slug": "open-events",
+            "is_public": false,
+            "has_archive": false,
+            "exclude_from_search": true,
+            "gutenberg": true,
+            "supports": {
+                "title": true,
+                "editor": true,
+                "custom-fields": true
+            },
+            "menu_position": 53,
+            "admin_sub_menu": "global-courses",
+            "dashicon": "dashicons-yes-alt",
+            "meta_fields": {
+                "Start_Date": {
+                    "key": "themeMeta_Event_Date",
+                    "type": "string",
+                    "default": ""
+                },
+                "Start_Time": {
+                    "key": "themeMeta_Event_Time",
+                    "type": "string",
+                    "default": ""
+                },
+                "Start_Time_FullFormat": {
+                    "key": "themeMeta_Event_TimeFullFormat",
+                    "type": "string",
+                    "default": ""
+                }
+            },
+            "taxonomies": {
+                "Open_Event_type": {
+                    "taxonomy": "open_event_type",
+                    "label": "Open Event Type",
+                    "label_plural": "Open Event Types",
+                    "hierarchical": false,
+                    "gutenberg": true,
+                    "show_admin_column": true
+                }
+            },
+            "registered_taxonomies": {
+                "learning_level": "Learning Levels",
+                "department": "Departments"
+            }
+        },
+        "dynamic_snippets": {
+            "type_reference": "dynamic_snippet",
+            "label": "Snippet",
+            "label_plural": "Snippets",
+            "slug": "dynamic-snippets",
+            "is_public": false,
+            "has_archive": false,
+            "exclude_from_search": true,
+            "gutenberg": true,
+            "supports": {
+                "title": true,
+                "editor": true,
+                "custom-fields": true
+            },
+            "menu_position": 53,
+            "admin_sub_menu": "global-general",
+            "dashicon": "dashicons-share",
+            "meta_fields": {
+                "snippet_reference": {
+                    "key": "themeMeta_DynSnip_Reference",
+                    "type": "string",
+                    "default": ""
+                }
+            }
+        },
+        "testimonials": {
+            "type_reference": "testimonial",
+            "label": "Testimonial",
+            "label_plural": "Testimonials",
+            "slug": "testimonials",
+            "is_public": false,
+            "has_archive": false,
+            "exclude_from_search": true,
+            "gutenberg": true,
+            "supports": {
+                "title": true,
+                "editor": true,
+                "custom-fields": true
+            },
+            "menu_position": 53,
+            "admin_sub_menu": "global-general",
+            "dashicon": "dashicons-nametag",
+            "meta_fields": {
+                "testimonial_name": {
+                    "key": "themeMeta_Testimonial_Name",
+                    "type": "string",
+                    "default": ""
+                },
+                "testimonial_course": {
+                    "key": "themeMeta_Testimonial_Course",
+                    "type": "string",
+                    "default": ""
+                },
+                "testimonial_text": {
+                    "key": "themeMeta_Testimonial_Content",
+                    "type": "string",
+                    "default": ""
+                }
+            },
+            "taxonomies": {
+                "Testimonial Group": {
+                    "taxonomy": "testimonial_group",
+                    "label": "Testimonial Group",
+                    "label_plural": "Testimonials Groups",
+                    "hierarchical": false,
+                    "gutenberg": true,
+                    "show_admin_column": true
+                }
+            }
+        },
+        "document": {
+            "type_reference": "document",
+            "label": "Document",
+            "label_plural": "Documents",
+            "slug": "documents",
+            "is_public": false,
+            "has_archive": false,
+            "exclude_from_search": true,
+            "gutenberg": true,
+            "supports": {
+                "title": true,
+                "editor": true,
+                "custom-fields": true
+            },
+            "menu_position": 51,
+            "dashicon": "dashicons-portfolio",
+            "meta_fields": {
+                "DisplayTitle": {
+                    "key": "themeMeta_Document_DisplayTitle",
+                    "type": "string",
+                    "default": ""
+                },
+                "DocumentID": {
+                    "key": "themeMeta_Document_DocumentID",
+                    "type": "string",
+                    "default": ""
+                },
+                "DocumentURL": {
+                    "key": "themeMeta_Document_DocumentURL",
+                    "type": "string",
+                    "default": ""
+                }
+            },
+            "taxonomies": {
+                "Document_Years": {
+                    "taxonomy": "document_year",
+                    "label": "Document Year",
+                    "label_plural": "Document Years",
+                    "hierarchical": false,
+                    "gutenberg": true,
+                    "show_admin_column": true
+                },
+                "Document_Type": {
+                    "taxonomy": "document_type",
+                    "label": "Document Type",
+                    "label_plural": "Document Types",
+                    "hierarchical": false,
+                    "gutenberg": true,
+                    "show_admin_column": true
+                }
+            }
+        },
+        "accommodation": {
+            "type_reference": "accommodation",
+            "label": "Accommodation",
+            "label_plural": "Accommodation",
+            "slug": "accommodation",
+            "is_public": true,
+            "has_archive": false,
+            "exclude_from_search": false,
+            "gutenberg": true,
+            "supports": {
+                "title": true,
+                "editor": true,
+                "custom-fields": true
+            },
+            "menu_position": 47,
+            "dashicon": "dashicons-building",
+            "meta_fields": {
+                "Accommodation_Name": {
+                    "key": "themeMeta_Accommodation_Name",
+                    "type": "string",
+                    "default": ""
+                },
+                "Accommodation_Main_Image": {
+                    "key": "themeMeta_Accommodation_Main_Image",
+                    "type": "string",
+                    "default": ""
+                },
+                "Accommodation_Images": {
+                    "key": "themeMeta_Accommodation_Images",
+                    "type": "array",
+                    "items_type": "object",
+                    "items_schema": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "integer"
+                            },
+                            "url": {
+                                "type": "string"
+                            },
+                            "alt": {
+                                "type": "string"
+                            },
+                            "caption": {
+                                "type": "string"
+                            },
+                            "width": {
+                                "type": "string"
+                            },
+                            "height": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "default": []
+                },
+                "Accommodation_Facilities": {
+                    "key": "themeMeta_Accommodation_Facilities",
+                    "type": "array",
+                    "options": [
+                        "Ensuite",
+                        "Catering package",
+                        "Adapted rooms",
+                        "Self catered option",
+                        "Campus bus service",
+                        "Shared facilities"
+                    ],
+                    "default": []
+                },
+                "Accommodation_Excerpt": {
+                    "key": "themeMeta_Accommodation_Excerpt",
+                    "type": "string",
+                    "default": ""
+                },
+                "Accommodation_Price": {
+                    "key": "themeMeta_Accommodation_Price",
+                    "type": "string",
+                    "default": ""
+                },
+                "Accommodation_Features": {
+                    "key": "themeMeta_Accommodation_Features",
+                    "type": "array",
+                    "options": [
+                        "Feature 1",
+                        "Feature 2",
+                        "Feature 3"
+                    ],
+                    "default": []
+                },
+                "Accommodation_Video": {
+                    "key": "themeMeta_Accommodation_Video",
+                    "type": "string",
+                    "default": ""
+                },
+                "Accommodation_GoogleMaps": {
+                    "key": "themeMeta_Accommodation_GoogleMaps",
+                    "type": "string",
+                    "default": ""
+                },
+                "Accommodation_Campus": {
+                    "key": "themeMeta_Accommodation_Campus",
+                    "type": "string",
+                    "default": ""
+                }
+            },
+            "taxonomies": {
+                "Accommodation_Location": {
+                    "taxonomy": "accommodation_location",
+                    "label": "Accommodation Location",
+                    "label_plural": "Accommodation Locations",
+                    "hierarchical": false,
+                    "gutenberg": true,
+                    "show_admin_column": true
+                },
+                "Accommodation_Type": {
+                    "taxonomy": "accommodation_type",
+                    "label": "Accommodation Type",
+                    "label_plural": "Accommodation Types",
+                    "hierarchical": false,
+                    "gutenberg": true,
+                    "show_admin_column": true
+                }
+            }
+        }
+    },
+    "afterclasses": {
+        "Gutenberg": {
+            "plugin_file": "Gutenberg",
+            "class_call": true
+        }
+    }
+}

@@ -1,0 +1,57 @@
+//variables
+@use '../../_core.variables/_index.scss' as *;
+
+//Functions
+@use '../../_core.master/_index.scss' as *;
+
+
+.search-result-item{
+
+    //Position
+    position: relative;
+
+    //General
+    background: {
+        color: $white;
+    }
+    @include standardTrans(all);
+
+    //Spacing
+    margin: {
+        bottom: 25px;
+    }
+    padding: 20px 30px 25px;
+    box-shadow: 0 7px 9px rgba(0, 0, 0, .08);
+    border: 1px solid #d1e7f6;
+    @include border-radius(4px);
+
+    //Elements
+    .search-result-item__breadcrumb{
+
+        //Structure
+        display: block;
+
+        //Tetx
+        font: {
+            size: 14px;
+        }
+
+        //Spacing
+        margin: {
+            bottom: 10px;
+        }
+    }
+    .search-result-item__title{
+
+        //Spacing
+        padding: {
+            bottom: 0;
+        }
+    }
+
+    //States
+    &:hover{
+
+        box-shadow: 0 10px 20px rgba(0, 0, 0, .12);
+    }
+}

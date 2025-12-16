@@ -1,0 +1,56 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "fc-block/fc-core-heading",
+	"version": "0.1.0",
+	"title": "Core heading",
+	"category": "fc-theme-featured",
+	"icon": "schedule",
+	"description": "Changes to core heading",
+	"supports": {
+		"html": false,
+		"color": {
+			"text": false,
+			"background": false,
+			"gradients": false
+		}
+	},
+	"textdomain": "fc-core-heading",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"attributes": {
+		"displaySetting": {
+			"type": "string"
+		},
+		"paddingAmmountTop": {
+			"type": "string",
+			"default": "default"
+		},
+		"paddingAmmountBottom": {
+			"type": "string",
+			"default": "no"
+		},
+		"paddingAmmountLeft": {
+			"type": "string",
+			"default": "default"
+		},
+		"paddingAmmountRight": {
+			"type": "string",
+			"default": "no"
+		},
+		"block_reference": {
+			"type": "string"
+		},
+		"preview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"viewportWidth": 1500,
+		"attributes": {
+			"preview": true
+		}
+	}
+}

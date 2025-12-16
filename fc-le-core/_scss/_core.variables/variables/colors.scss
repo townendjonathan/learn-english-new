@@ -1,0 +1,78 @@
+//Theme colours named
+$white_named : #FFFFFF;
+$black_named : #161A1D; 
+
+
+
+//Theme colours
+$white: var(--wp--preset--color--white);
+$black: var(--wp--preset--color--black);
+$dark_blue: var(--wp--preset--color--dark-blue);
+$blue: var(--wp--preset--color--blue);
+$light_blue: var(--wp--preset--color--light-blue);
+$gold: var(--wp--preset--color--gold);
+$light_gold: var(--wp--preset--color--light-gold);
+$red: var(--wp--preset--color--red);
+$grey: var(--wp--preset--color--grey);
+$purple: var(--wp--preset--color--purple);
+$menu_colour: #f6f6f6;
+$menu_border_colour: #e1d8d8;
+$testimonial_grey: #4b4b4b;
+
+$select_border_colour: #cacad3;
+$select_border_hover_colour: #7c6f3e;
+
+$menu_apply_bg: #ece3e3;
+
+$course_top_colour: #dfe6e9;
+
+$new_blue: #00314f;
+
+$border_boxes_colour: #d1e7f6;
+
+
+
+//admin 
+$adminGrey: #ccc;
+$adminBlue: #007cba;
+
+
+$footer_border_colour : #4B4B4C; 
+
+//Specific vars
+$gradient_blue: #3f5072;
+
+$adminGrey: #ccc;
+$adminLightGrey: #e3e3e3;
+$adminBlue: #007cba;
+
+//General 
+$error_red : #E00000;
+$error_light_red : #f7cece;
+$success_green : #81a633;
+$adminBlue : #0085ba;
+$adminBlack : #444;
+$wpGrey : #e0e0e0;
+
+//Constant colours
+//Text
+$primary_text_colour : $black;
+$title_colour : $black;
+
+//Header
+$headerBgColor : $white;
+$headerTextColor : $black;
+
+//Footer
+$footerBgColor : $white;
+$footerLogoColor : $white;
+
+//For Colour functions (text / BG)
+$corporate_colour_list_text : 'white' 'black';
+$corporate_colour_list : $white $black;
+$corporate_colour_list_named: $white_named $black_named ;
+
+// Accessibility
+$focus_standard : blue;
+$focus_light : #4747FF;
+$focus_dark : #0000EB;

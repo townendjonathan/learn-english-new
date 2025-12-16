@@ -1,0 +1,159 @@
+@use 'colors' as *; // Colours
+
+/* 
+	Created by Feel Created Ltd. 
+	© Copyright Feel Created Ltd 2018. All Rights Reserved
+*/
+//Structure
+$max_general_width : 1330px;
+$min_general_width : 280px;
+ 
+//Header 
+
+
+//Logo scales
+
+//General
+$border_width : 1px;
+$border_widthL : 2px;
+$border_widthEL : 2px;
+$border_widthELM : 2px;
+$border_widthEEL : 2px;
+
+//Animations
+$transition_duration : 0.3s;
+$waypoint_animation_effect: ease;
+$transition_effect : ease-in;
+
+//Margins & Padding
+$standard_text_space :var(--wp--preset--spacing--standard-spacing);
+$extra_large_space: var(--wp--preset--spacing--extra-large); 
+$large_space: var(--wp--preset--spacing--large);
+$medium_space: var(--wp--preset--spacing--main);
+$small_space: var(--wp--preset--spacing--small);
+$extra_small_space: var(--wp--preset--spacing--extra-small);
+$tiny_space: var(--wp--preset--spacing--tiny);
+$minute_space: var(--wp--preset--spacing--minute);
+
+
+//PgSecInner Spacing calls
+$psi_general_left_right : var(--wp--preset--spacing--extra-small); //50px
+$psi_general_left_right_minus : calc(var(--wp--preset--spacing--main) / -1);
+$psi_general_left_right_double : var(--wp--preset--spacing--extra-large);
+$psi_general_left_right_half : var(--wp--preset--spacing--minute);
+
+$psi_general_top_bottom : var(--wp--preset--spacing--pgsectop);
+$psi_general_top_bottom_double : var(--wp--preset--spacing--large);
+$psi_general_top_bottom_half : var(--wp--preset--spacing--small);
+
+
+$psi_standard_space : $psi_general_top_bottom $psi_general_left_right;
+$psi_standard_space_horizontal_rul_gutenberg_marin : $psi_general_top_bottom auto;
+
+//Form Button
+$form_colour : $primary_text_colour;
+$label_colour : $primary_text_colour;
+
+
+//End Scroll Bars
+
+//======Swiper variables=====//
+$swiper_radio_border_colour : $black;
+$swiper_radio_background_colour : transparent; 
+$swiper_radio_background_colour_active : transparent;
+$swiper_radio_border_colour_active : $black;
+$swiper_radio_square : #{'clamp(15px,1vw,30px)'};
+$swiper_radio_width : $swiper_radio_square; 
+$swiper_radio_height : $swiper_radio_square;
+$swiper_radio_border_width : #{'clamp(2px,0.22vw,4px)'}; 
+$swiper_radio_curve: 50%;
+$swiper_radio_space : #{'clamp(5px,0.44vw,10px)'};
+//Swiper End
+
+
+//Scroll Bars
+//Y
+
+//Scroll Colour
+$scrollbarYC: $black;
+
+//Rail colour
+$railYC: $black;
+
+//X 
+
+//Scroll Colour
+$scrollbarXC: $black;
+
+//Rail colour
+$railXC: $black;
+
+
+//=== Y SCROLL ===//
+
+//Scroll Width & radius
+$scrollbarYW: 10px;
+$scrollbarYRadius: 15px;
+
+//Scroll padding for scroll;
+$scrollbarYPad: 20px;
+
+//Scroll Position
+$scrollbarYPos : 0;
+
+//Scroll radius
+$scrollYR: 0;
+
+//Rail width
+$railYW: 12px; 
+
+//Rail border colour
+$railYBC: $black;
+
+//Rail border size
+$railYBW: 0px;
+
+//===========================//
+
+//=== X SCROLL ===//
+
+
+//Scroll height
+$scrollbarXH: 2px;
+
+//Scroll padding for scroll; 
+$scrollbarXPad: 30px;
+
+//Scroll Position
+$scrollbarXPos : 2px; 
+
+//Scroll radius
+$scrollXR: 0;
+
+//Rail height
+$railXH: 8px;
+
+
+//===========================//
+
+// Burger Settings
+// ==================================================
+$hamburger-padding-x                       : 0 !default;
+$hamburger-padding-y                       : 0 !default;
+$hamburger-layer-width                     : 48px !default;
+$hamburger-layer-height                    : 4px !default;
+$hamburger-layer-spacing                   : 10px !default;
+$hamburger-layer-color                     : $dark_blue !default;
+$hamburger-layer-border-radius             : 0px !default;
+$hamburger-hover-opacity                   : 1 !default; 
+$hamburger-hover-transition-duration       : 0.3 !default;
+$hamburger-hover-transition-timing-function: linear !default;
+$burgerHoverCol: $dark_blue;
+
+// To use CSS filters as the hover effect instead of opacity,
+// set $hamburger-hover-use-filter as true and
+// change the value of $hamburger-hover-filter accordingly.
+$hamburger-hover-use-filter: false !default;
+$hamburger-hover-filter    : opacity(50%) !default; 
+
+// End Burger Settings

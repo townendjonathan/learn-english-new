@@ -1,0 +1,14 @@
+/**
+ * The following styles get applied inside the editor only.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+
+@use '../../../base/scss/base-style.scss' as *;
+@use "../../../_scss/_core.variables/variables/fonts" as *;
+
+$blockName: 'wp-block-fc-block-fc-video';
+
+.#{$blockName} {
+
+}

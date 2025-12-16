@@ -1,0 +1,133 @@
+//variables
+@use '../../_core.variables/_index.scss' as *;
+
+//Functions
+@use '../../_core.master/_index.scss' as *;
+ .nav-arrows {
+
+     //Flex
+     @include flexbox();
+
+     //Spaicng
+     margin: 0;
+
+     //Elements
+     li {
+
+         //General
+         list-style: none;
+
+         //Spacing
+         padding: 0 !important;
+
+         //Elements
+         a,
+         span {
+
+             //Position
+             position: relative;
+
+             //Structure
+             display: block;
+             width: #{'clamp(40px,2.33vw,45px)'};
+             height: #{'clamp(40px,2.33vw,45px)'};
+
+             //Elements
+             img {
+
+                 //Position
+                 position: absolute;
+                 @include topLeftCenter();
+
+                 //Structure
+                 width: auto;
+                 height: 60%;
+
+                 &.pause-button {
+
+                     //Structure
+                     height: 60%;
+                 }
+             }
+
+             //States
+             &.swiper-button-disabled {
+
+                 //General
+                 @include opacity(0.2);
+             }
+
+             &.slider-controls {
+
+                 .pause-button {
+
+                     //Structure
+                     display: none;
+                 }
+
+                 .play-button {
+
+                     //Structure
+                     display: block;
+                 }
+
+                 &.playing {
+
+                     .play-button {
+
+                         //Structure
+                         display: none;
+                     }
+
+                     .pause-button {
+                         display: block;
+                     }
+                 }
+             }
+         }
+
+         //States
+         &:after {
+
+             //Structure
+             display: none !important;
+         }
+     }
+ }
+
+ .swiper-dots {
+
+     //Flex
+     @include flexbox();
+
+     //Spacing
+     margin: 0 -4px;
+
+     //Elements
+     span {
+
+         //Structure
+         display: block;
+         width: 34px;
+         height: 34px;
+
+         //General
+         @include opacity(1);
+         border: 2px solid $black;
+
+         background: {
+             color: transparent;
+         }
+
+         //Spacing
+         margin: 0 8px;
+
+         &.swiper-pagination-bullet-active {
+
+             //General
+             background: {
+                 color: $black;
+             }
+         }
+     }
+ }

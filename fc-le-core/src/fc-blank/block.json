@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "fc-block/fc-blank",
+	"version": "0.1.0",
+	"title": "Blank",
+	"category": "fc-theme-core",
+	"icon": "format-aside",
+	"description": "A blank block for custom content.",
+	"supports": {
+		"html": false,
+		"color": {
+			"text": false,
+			"background": false,
+			"gradients": false
+		}
+	},
+	"textdomain": "fc-fifty-columns",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"attributes": {
+		"block_reference": {
+			"type": "string"
+		}
+	}
+}

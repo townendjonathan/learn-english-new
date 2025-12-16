@@ -1,0 +1,58 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "fc-block/fc-text-inner",
+	"version": "0.1.2",
+	"title": "Column ",
+	"category": "fc-theme-core",
+	"icon": "editor-justify",
+	"description": "Column block",
+	"parent": [
+		"fc-block/fc-fifty-columns", 
+		"fc-block/fc-columns",
+		"fc-block/fc-column-slider"
+	],
+	"supports": {
+		"html": false,
+		"color": {
+			"text": true,
+			"background": true,
+			"gradients": false
+		}
+	}, 
+	"textdomain": "fc-text-inner",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"attributes": {
+		"isSlider": {
+			"type": "boolean",
+			"default": false
+		},
+		"setBlockWidth": {
+			"type": "boolean",
+			"default": false
+		},
+		"blockWidth": {
+			"type":"number",
+			"default":100
+		},
+		"emptyTemplate": {
+			"type": "boolean",
+			"default": false
+		}, 
+		
+		"headingSettings": {
+			"type": "string",
+			"default": ""
+		},
+		"loadTemplate": {
+			"type": "string",
+			"default": "default"
+		},
+		"bulletColor": {
+			"type": "string",
+			"default": "black"
+		}
+	}
+}

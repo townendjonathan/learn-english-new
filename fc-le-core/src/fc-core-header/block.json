@@ -1,0 +1,47 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "fc-block/fc-core-header",
+	"version": "1.41",
+	"title": "Header",
+	"category": "fc-theme-settings",
+	"icon": "editor-justify",
+	"description": "Header containing logo and navigation",
+	"supports": {
+		"html": false,
+		"color": {
+			"text": true,
+			"background": false,
+			"gradients": false
+		}
+	},
+	"textdomain": "fc-core-header",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js",
+	"attributes": {
+		"aspectRatio": {
+			"type": "string",
+			"default": ""
+		},
+		"lottieLoop": {
+			"type": "string",
+			"default": "loop"
+		},
+		"lottieOption": {
+			"type": "number",
+			"default": -1
+		},
+		"preview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"viewportWidth": 1500,
+		"attributes": {
+			"preview": true
+		}
+	}
+}

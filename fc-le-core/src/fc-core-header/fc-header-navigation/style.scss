@@ -1,0 +1,314 @@
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+@use '../../../base/scss/base-style.scss' as *;
+@use "../../../_scss/_core.variables/variables/fonts" as *;
+
+$blockName: 'wp-block-fc-header-navigation';
+
+.#{$blockName} {
+
+    //Stucture
+    display: none;
+    min: {
+        height: 60px;
+    }
+   
+    //Elemntts
+    >li{
+
+        //Position
+        position: relative;
+
+        //Elements
+        >a{
+
+            //Text
+            font: {
+                family: $font_family_title;
+                weight: $font_weight_semi_bold;
+                size: 16px;
+            }
+            text: {
+                decoration: none;
+            }
+            color: $white;
+
+            //General
+            border: 0;
+
+            //SPaicng
+            padding: {
+                right: 16px;
+                left: 16px;
+            }
+
+            .fa-chevron-down{
+
+                //Text
+                color: $red;
+
+                //Text
+                font: {
+                    size: 13px;
+                }
+
+                //SPacing
+                padding: {
+                    left: 8px;
+                }
+            }
+
+            //States
+            &.active{
+
+                &:before{
+
+                    //General
+                    border-bottom: 32px solid #fff;
+                    border-left: 31px solid transparent;
+                    border-right: 31px solid transparent;
+                    content: "";
+                    filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .85));
+                    left: 50%;
+                    position: absolute;
+                    top: 35px;
+                    transform: translateX(-50%);
+                    z-index: 1;
+                }
+            }
+        }
+
+        //States
+        &:first-of-type {
+
+            >a{
+                //Spacing
+                padding: {
+                    left: 0;
+                }
+            }
+            
+        }
+
+        &:last-of-type {
+
+            //Elements
+            >a {
+
+                //Spacing
+                padding: {
+                    right: 0;
+                }
+            }
+        }
+    }
+
+    @at-root .dropdown-menu{
+
+        //Position
+        position: absolute;
+        top: 55px;
+        z-index: 2;
+
+        //Structure
+        display: none;
+        width: 1024px;
+        height: 696px;
+
+        //General
+        background-color: $white;
+        border-radius: 8px 15px 15px;
+        overflow: hidden;
+        box-shadow: 0px 4px 10px -2px rgba(0, 0, 0, 0.1);
+
+        //Elements
+        .dropdown-menu__inner{
+
+            //Flex
+            @include flexbox();
+
+            //Structure
+            height: 100%;
+        }
+        .dropdown-menu__inner-one,
+        .dropdown-menu__inner-two,
+        .dropdown-menu__inner-three,
+        .dropdown-menu__inner-last {
+
+            //Position
+            position: relative;
+
+            //Spacing
+            padding: 25px;
+
+            //general
+            background: {
+                color: $white;
+            }
+        }
+        .dropdown-menu__inner-one{
+
+            //Structure
+            width: 35%;
+
+            //General
+            overflow: scroll;
+        }
+        .dropdown-menu__inner-two{
+
+            //Structure
+            width: 35%;
+        }
+        .dropdown-menu__inner-three{
+
+            //Structure
+            width: 35%;
+        }
+        .dropdown-menu__inner-last{
+
+            //Structure
+            width: 30%;
+
+            //General
+            background: {
+                color: $dark_blue;
+            }
+
+            //Spacing
+            margin: {
+                left: auto;
+            }
+        }
+        .close-dropdown-menu{
+
+            //Position
+            position: absolute;
+            top: 20px;
+            right: 20px;
+
+            //Structure
+            width: 42px;
+            height: 42px;
+
+            //General
+            background: {
+                color: $white;
+            }
+            border: {
+                radius: 50%;
+            }
+
+            i{
+
+                //Position
+                position: absolute;
+                @include topLeftCenter();
+
+                //Text
+                font: {
+                    size: 30px;
+                }
+            }
+        }
+        .list-title {
+
+            //Structure
+            display: block;
+
+            //Spacing
+            margin: {
+                bottom: 15px;
+            }
+
+            //Text
+            color: $red;
+
+            font: {
+                size: 21px !important;
+                weight: $font_weight_bold;
+            }
+
+            //States
+            &.white-text{
+
+                //Text
+                color: $white;
+            }
+        }
+        .standard-list{
+
+            //Elements
+            li{ 
+
+                //Elements
+                a {
+
+                    //Text
+                    font: {
+                        family: $font_family_title;
+                        weight: $font_weight_semi_bold;
+                        size: 16px;
+                    }
+
+
+                    //text
+                    text: {
+                        decoration: none;
+                    }
+
+                }
+
+                //States
+                &:not(:last-child){
+
+                    //Spacing
+                    margin: {
+                        bottom: 10px;
+                    }
+                }
+            }
+        }
+        .button-list{
+
+
+            //Spacing
+            margin: {
+                top: 30px;
+            }
+
+            //Elements
+            li{
+
+                //Spacing
+                margin: {
+                    bottom: 10px;
+                }
+            }
+        }   
+    }
+
+    .not-homepage & {
+
+        //Elements
+        >li{
+
+            >a{
+
+                //Text
+                color: $dark_blue;  
+            }
+        }
+    }
+
+    @media all and (min-width: $menu-change-w) {
+
+
+        //Flex
+        @include flexbox();
+        @include align-items(center);
+    }
+}

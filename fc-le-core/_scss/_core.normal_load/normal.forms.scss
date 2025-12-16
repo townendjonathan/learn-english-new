@@ -1,0 +1,84 @@
+//variables
+@use '../_core.variables/_index.scss' as *;
+
+//Functions
+@use '../_core.master/_index.scss' as *;
+
+/* 
+	Created by Feel Created Ltd. 
+	© Copyright Feel Created Ltd 2018. All Rights Reserved
+*/
+input,select{
+
+	//General
+	border: 0;
+	@include border-radius(0);
+	background: {
+		color:transparent;
+	}
+	appearance: none;
+	-webkit-appearance: none;
+
+	&[type='submit']{
+
+		//General
+		cursor: pointer;
+	}
+}
+button{
+
+	//general
+	border: 0;
+	appearance: none;
+	-webkit-appearance: none;
+}
+input[type="text"],input[type="email"],input[type="tel"],input[type="number"],input[type="password"],input[type="date"],textarea,select{
+
+	//Structrue
+	display: block;
+	width: 100%;
+
+	//General
+	background: {
+		color: transparent;
+	}
+	border: {
+		bottom: $border_widthEL solid $black;
+	}
+	color: $black;
+
+	//Text
+	// text: {
+	// 	align: center;
+	// }
+	font: {
+		family: $font_family;
+		size: var(--wp--preset--font-size--standard-text); ;
+	}
+
+	//Spacing
+	margin: {
+		bottom: #{'clamp(15px,1vw,30px)'};
+	}
+	padding: #{'clamp(15px,0.33vw,10px)'} 0 #{'clamp(5px,0.55vw,10px)'}; 
+}
+textarea{
+
+	resize: none;
+
+	//Structure
+	min: {
+		height: #{'clamp(150px,20vw,300px)'};
+	}
+	height: auto;
+	border: {
+		top:0;
+		right: 0;
+		left: 0;
+	}
+}
+input, select, textarea{
+	&:focus{
+		outline-color: $focus_standard;
+	}
+}

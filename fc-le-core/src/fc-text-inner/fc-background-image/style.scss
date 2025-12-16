@@ -1,0 +1,230 @@
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+@use '../../../base/scss/base-style.scss' as *;
+//@use "../../../_scss/_core.master" as *;
+
+$blockName: 'wp-block-fc-block-fc-background-image';
+
+.#{$blockName} {
+
+    //Position
+    position: relative;
+
+    //Structure
+    //height: 100%;
+
+    //Spacing
+    margin: 0 auto;
+
+    @for $i from 1 through 100 {
+        &.width-#{$i} {
+
+            width: calc(100% * (#{$i} / 100));
+        }
+    }
+
+    //Elements
+    .bordered-image {
+    
+        //General
+        @include border-radius(20px);
+        overflow: hidden;
+    }
+    .fg-img{
+
+        //Position
+        position: relative;
+
+        //Structure
+        display: block;
+        height: auto;
+        max: {
+            width: 100%;
+        }
+
+        &.right-image{
+
+            //Spacing
+            margin: {
+                left: auto;
+            }
+        }
+        &.center-image{
+
+            //Spacing
+            margin: 0 auto;
+        }
+    }
+    .bg-img{
+
+        //Position
+        position: relative;
+
+        //Structure
+        aspect-ratio: 16/9;
+
+        //General
+        @include bgCover();
+
+        //Elements
+        .desciptive-text {
+
+            //Position
+            position: absolute;
+            bottom: 0;
+            left: 0;
+
+            //General
+            background: {
+                color: $black;
+            }
+
+            
+            //Text
+            color: $white;
+
+            //SPaicng
+            padding: {
+                left:#{'clamp(15px,1vw,45px)'};
+                right: #{'clamp(15px,1vw,45px)'};
+                top: #{'clamp(5px,0.33vw,10px)'};
+                bottom: #{'clamp(5px,0.33vw,10px)'};
+            }
+
+            //Elements
+            img{
+
+                //Position
+                position: absolute;
+                right: #{'clamp(-30px,-1vw,-15px)'};;
+                top: 0;
+
+                //Structure
+                height: 100%;
+                width: auto;
+            }
+
+            //States
+            &.font-semi-bold {
+
+                //Text
+                font: {
+                    weight: $font_weight_semi_bold;
+                }
+            }
+            &.font-regular{
+
+                //Text
+                font: {
+                    weight: $font_weight;
+                }
+
+                //Elements
+                span{
+                    
+                    //Text
+                    font: {
+                        weight: $font_weight;
+                    }
+                }
+            }
+        }
+
+        &.super-short-image {
+
+            //Structure
+            aspect-ratio: 18/4;
+        }
+        &.short-image{
+
+            //Structure
+            aspect-ratio: 21/9;
+        }
+        &.tall-image{
+
+            //Structure
+            aspect-ratio: 4/3;
+        }
+        &.hundred-percent-image{
+
+            //Structure
+            height: 100%;
+        }
+    } 
+    .small-spacing{
+
+        //Spacing
+        margin: {
+            bottom: $small_space;
+        }
+    }
+    .foreground-surround {
+
+        //Position
+        position: relative;
+    }
+
+    //States
+    &.foreground-image{
+
+        .desciptive-text {
+        
+            //Position
+            position: absolute;
+            top: 0;
+            right: 0;
+    
+            //Structure
+            width: 1px;
+            height: 1px;
+    
+            //General
+            @include rotate(-90deg, 0, 0);
+
+            //Elements
+            span{
+
+                //Position
+                position: absolute;
+                top: -37px;
+                right: 0; 
+                left: auto;
+
+                //Structure
+                width: auto;
+                height: 40px;
+
+                //General
+                white-space: nowrap;
+                background: {
+                    color: $white;
+                }
+
+                //Text
+                color: $black;
+                text: {
+                    transform: uppercase;
+                }
+                font: {
+                    weight: $font_weight_semi_bold;
+                    size: 20px;
+                }
+
+                //SPaicng
+                padding: 5px 10px;
+            }
+        }
+    }
+    &.with-spacing{
+
+        //Structure
+        max-width: $max_general_width;
+        margin: 0 auto;
+
+        @include pgSecInnerPadding();
+    }
+}

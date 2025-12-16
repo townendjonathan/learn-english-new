@@ -1,0 +1,42 @@
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+@use '../../../base/scss/base-style.scss' as *;;
+@use "../../../_scss/_core.master";
+
+$blockName: 'wp-block-fc-block-fc-button-inner';
+
+.#{$blockName} {
+
+    //Text
+    font: {
+        weight: $font_weight_bold !important;
+    }
+
+    p{
+
+        //Text
+        font: {
+            weight: $font_weight_bold !important;
+        }
+    }
+
+    .left-image{
+
+        //Spacing
+        margin-right: 8px;
+    }
+    .right-image{
+
+        //Spacing
+        margin-left: 8px;
+    }
+
+    // Add margin between adjacent button-inner blocks
+    & + .#{$blockName} {
+        margin-left: 10px;
+    }
+}

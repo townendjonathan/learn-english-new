@@ -1,0 +1,181 @@
+/* 
+	Created by Feel Created Ltd. 
+	© Copyright Feel Created Ltd 2018. All Rights Reserved
+*/
+
+//variables
+@use '../_core.variables/_index.scss' as *;
+
+//Functions
+@use '../_core.master/_index.scss' as *;
+
+*{
+	margin: 0; padding:0;
+	@include box-sizing(border-box);
+}
+.pg-sec,.footer{
+	clear: both;
+	position: relative;
+}
+
+.pg-sec-inner {  
+
+
+	//Spacing
+	margin: 0 auto;
+	@include pgSecInnerPadding($halfPad: true);
+
+	&.extra-top-spacing {
+
+		//Spacing
+		padding: {
+			top: calc(#{'clamp(1px,6.66vw,130px)'} + #{$psi_general_top_bottom});
+		}
+	}
+
+	&.extra-bottom-spacing {
+
+		//Spacing
+		padding: {
+			bottom: calc(#{'clamp(1px,6.66vw,130px)'} + #{$psi_general_top_bottom});
+		}
+	}
+
+	//States
+	&:not(.pg-sec-inner-full) {
+
+		//Structure
+		@include maxMinWidths;
+	}
+
+	&.pg-sec-inner-full {
+
+		//Spacing
+		padding: {
+			left: 0;
+			right: 0;
+		}
+	}
+
+	&.no-padding-top {
+
+		//Spacing
+		padding: {
+			top: 0;
+		}
+	}
+
+	&.no-padding-bottom {
+
+		//Spacing
+		padding: {
+			bottom: 0;
+		}
+	}
+
+	&.no-padding-left {
+
+		//Spacing
+		padding: {
+			left: 0;
+		}
+	}
+
+	&.no-padding-right {
+
+		//Spacing
+		padding: {
+			right: 0;
+		}
+	}
+
+	&.half-padding-top {
+
+		//Spacing
+		padding: {
+			top: $psi_general_top_bottom_half;
+		}
+
+		&.extra-top-spacing {
+
+			//Spacing
+			padding: {
+				top: calc(#{'clamp(1px,6.66vw,130px)'} + #{$psi_general_top_bottom_half});
+			}
+		}
+	}
+
+	&.half-padding-bottom {
+		padding: {
+			bottom: $psi_general_top_bottom_half;
+		}
+
+		&.extra-bottom-spacing {
+
+			//Spacing
+			padding: {
+				bottom: calc(#{'clamp(1px,6.66vw,130px)'} + #{$psi_general_top_bottom_half});
+			}
+		}
+	}
+
+	&.half-padding-left {
+		padding: {
+			left: $psi_general_left_right_half;
+		}
+	}
+
+	&.half-padding-right {
+		padding: {
+			right: $psi_general_left_right_half;
+		}
+	}
+
+	&.double-padding-top {
+		padding: {
+			top: $psi_general_top_bottom_double;
+		}
+	}
+
+	&.double-padding-bottom {
+		padding: {
+			bottom: $psi_general_top_bottom_double;
+		}
+	}
+
+	&.double-padding-left {
+
+		//Spacing
+		padding: {
+			left: $psi_general_left_right_double;
+		}
+	}
+
+	&.double-padding-right {
+
+		//SPacing
+		padding: {
+			right: $psi_general_left_right_double;
+		}
+	}
+
+	@media all and (min-width: $tablet_width) { 
+
+		&:not(.no-padding-left, .half-padding-left, .double-padding-left) {
+
+			//Spacing
+			padding: {
+				left: $psi_general_left_right;
+			}
+		}
+		&:not(.no-padding-right,
+		.half-padding-right,
+		.double-padding-right){
+
+			//Spacing
+			padding: {
+				right: $psi_general_left_right;
+			}
+		}
+	}
+} 

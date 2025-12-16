@@ -1,0 +1,152 @@
+@use '../../base/scss/base-style.scss' as *;
+
+// Variables
+$columns-gap: var(--fc-columns-gap, 1vw);
+$break-large: 1000px;
+$break-medium: 700px;
+$break-small: 500px;
+
+// Mixin for flexible columns
+@mixin flex-auto($count) {
+    flex: 1 1 0;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+// Mixin for set-width columns (gap-aware)
+@mixin flex-set($width, $count) {
+    // Subtract the total gap for the row from the width
+    flex: 0 0 calc(#{$width + '%'} - ((#{$count} - 1) * #{$columns-gap}) * (#{$width} / 100));
+    max-width: calc(#{$width + '%'} - ((#{$count} - 1) * #{$columns-gap}) * (#{$width} / 100));
+    box-sizing: border-box;
+}
+
+.wp-block-fc-block-fc-columns {
+    z-index: 1;
+    display: block;
+
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    // Desktop columns (1 to 4)
+    @for $i from 1 through 4 {
+        .pg-sec-inner > .has-#{$i}-columns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: #{$columns-gap};
+            width: 100%; 
+
+            // Flexible columns
+            > *:not(.has-set-width) {
+                // If all columns are flexible, they share space equally
+                width: calc((100% - ((#{$i} - 1) * #{$columns-gap})) / #{$i});
+                min-width: 0;
+                box-sizing: border-box;
+            }
+
+            // Set-width columns (gap-aware)
+            @for $j from 10 through 100 {
+                > .has-set-width.width-#{$j} {
+                    @include flex-set($j, $i);
+                }
+            }
+            > *:not(.has-set-width).width-100 {
+                @include flex-set(100, $i);
+            }
+
+            &.justify-columns-left { justify-content: flex-start; }
+            &.justify-columns-right { justify-content: flex-end; }
+            &.row-reverse{
+                flex-direction: row-reverse;
+            }
+        }
+
+        // Horizontal alignment (justify-content)
+        .pg-sec-inner.justify-columns-left>.has-#{$i}-columns {
+            justify-content: flex-start;
+        }
+
+        .pg-sec-inner.justify-columns-center>.has-#{$i}-columns {
+            justify-content: center;
+        }
+
+        .pg-sec-inner.justify-columns-right>.has-#{$i}-columns {
+            justify-content: flex-end;
+        }
+
+        .pg-sec-inner.justify-columns-space-between>.has-#{$i}-columns {
+            justify-content: space-between;
+        }
+
+        // Vertical alignment (align-items)
+        .pg-sec-inner.align-columns-top>.has-#{$i}-columns {
+            align-items: flex-start;
+        }
+
+        .pg-sec-inner.align-columns-center>.has-#{$i}-columns {
+            align-items: center;
+        }
+
+        .pg-sec-inner.align-columns-bottom>.has-#{$i}-columns {
+            align-items: flex-end;
+        }
+    }
+
+    // Responsive columns (min-width queries)
+    @media (min-width: #{$break-small + 1}) and (max-width: #{$break-medium}) {
+        .pg-sec-inner > .has-4-columns,
+        .pg-sec-inner > .has-3-columns {
+            > *:not(.has-set-width) {
+                flex: 1 1 calc((100% - #{$columns-gap}) / 2);
+                max-width: calc((100% - #{$columns-gap}) / 2);
+            }
+        }
+    }
+
+    @media (min-width: #{$break-medium + 1}) and (max-width: #{$break-large}) {
+        .pg-sec-inner > .has-4-columns {
+            > *:not(.has-set-width) {
+                flex: 1 1 calc((100% - (2 * #{$columns-gap})) / 3);
+                max-width: calc((100% - (2 * #{$columns-gap})) / 3);
+            }
+        }
+        .pg-sec-inner > .has-3-columns {
+            > *:not(.has-set-width) {
+                flex: 1 1 calc((100% - #{$columns-gap}) / 2);
+                max-width: calc((100% - #{$columns-gap}) / 2);
+            }
+        }
+    }
+
+    @media (min-width: #{$break-large + 1}) {
+        .pg-sec-inner > .has-4-columns {
+            > *:not(.has-set-width) {
+                width: calc((100% - (3 * #{$columns-gap})) / 4);
+                min-width: 0;
+                box-sizing: border-box;
+            }
+        }
+        .pg-sec-inner > .has-3-columns {
+            > *:not(.has-set-width) {
+                width: calc((100% - (2 * #{$columns-gap})) / 3);
+                min-width: 0;
+                box-sizing: border-box;
+            }
+        }
+    }
+
+    @media (max-width: #{$break-small}) {
+        .pg-sec-inner > .has-4-columns,
+        .pg-sec-inner > .has-3-columns,
+        .pg-sec-inner > .has-2-columns,
+        .pg-sec-inner > .has-1-columns {
+            > *:not(.has-set-width),
+            > .has-set-width {
+                flex: 0 0 100% !important;
+                max-width: 100% !important;
+                width: 100% !important;
+            }
+        }
+    }
+}

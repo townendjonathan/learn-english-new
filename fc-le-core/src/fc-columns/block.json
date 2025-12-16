@@ -1,0 +1,134 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "fc-block/fc-columns",
+	"version": "0.1.0",
+	"title": "Columns",
+	"category": "fc-theme-core",
+	"icon": "screenoptions",
+	"description": "A block that allows you to create columns of content",
+	"supports": {
+		"html": false,
+		"color": {
+			"text": false,
+			"background": false,
+			"gradients": false
+		}
+	},
+	"textdomain": "fc-columns",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js",
+	"attributes": {
+		"backgroundColor": {
+			"type": "string"
+		},
+		"textColor": {
+			"type": "string"
+		},
+		"columns": {
+			"type": "number",
+			"default": 1
+		},
+		"rowReverse": {
+			"type": "boolean",
+			"default": false
+		},
+		"alignmentOption": {
+			"type": "string",
+			"default": "top"
+		},
+		"justifyDirection": {
+			"type": "string",
+			"default": "center"
+		},
+		"paddingAmmountTop": {
+			"type": "string",
+			"default": "default"
+		},
+		"paddingAmmountBottom": {
+			"type": "string",
+			"default": "no"
+		},
+		"paddingAmmountLeft": {
+			"type": "string",
+			"default": "default"
+		},
+		"paddingAmmountRight": {
+			"type": "string",
+			"default": "default"
+		},
+		"isSlider": {
+			"type": "boolean",
+			"default": false
+		},
+		"columnSpacing": {
+			"type": "number",
+			"default": 40
+		},
+		"columnTopSpacing": {
+			"type": "boolean",
+			"default": false
+		},
+		"maxWidth": {
+			"type": "number",
+			"default": 1330
+		},
+		"imageURL": {
+			"type": "string",
+			"default": ""
+		},
+		"imageID": {
+			"type": "number"
+		},
+		"block_reference": {
+			"type": "string"
+		},
+		"preview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"variations": [
+		{
+			"name": "one-column",
+			"title": "One Column",
+			"description": "Single column layout",
+			"attributes": {
+				"columns": 1
+			},
+			"isDefault": true
+		},
+		{
+			"name": "two-columns",
+			"title": "Two Columns",
+			"description": "Two column layout",
+			"attributes": {
+				"columns": 2
+			}
+		},
+		{
+			"name": "three-columns",
+			"title": "Three Columns",
+			"description": "Three column layout",
+			"attributes": {
+				"columns": 3
+			}
+		},
+		{
+			"name": "four-columns",
+			"title": "Four Columns",
+			"description": "Four column layout",
+			"attributes": {
+				"columns": 4
+			}
+		}
+	],
+	"example": {
+		"viewportWidth": 1500,
+		"attributes": {
+			"preview": true
+		}
+	}
+}

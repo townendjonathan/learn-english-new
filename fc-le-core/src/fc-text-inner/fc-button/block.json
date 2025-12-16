@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "fc-block/fc-button",
+	"version": "0.1.0",
+	"title": "Button",
+	"category": "fc-theme-featured",
+	"icon": "admin-links",
+	"description": "Button block",
+	"supports": {
+		"html": false,
+		"color": {
+			"text": true,
+			"background": true,
+			"gradients": false
+		}
+	},
+	"textdomain": "fc-button",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js",
+	"attributes": {
+		"columnAlignment": {
+			"type": "string",
+			"default": "left"
+		},
+		"preview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"viewportWidth": 1000,
+		"attributes": {
+			"preview": true
+		}
+	}
+}

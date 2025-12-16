@@ -1,0 +1,189 @@
+// Hamburger
+// ==================================================
+
+@use '../../_core.master/core.functions.scss' as *;
+@use '../../_core.variables/index' as *;
+
+.hamburger {
+
+  //FLex
+  @include flexbox();
+
+  //Structure
+  height: 100%;
+
+  padding: calc(#{$hamburger-padding-y} / 2) calc(#{$hamburger-padding-x} / 2);
+  display: inline-block; 
+  cursor: pointer;
+
+  transition-property: opacity, filter;
+  transition-duration: $hamburger-hover-transition-duration;
+  transition-timing-function: $hamburger-hover-transition-timing-function;
+
+  // Normalize (<button>)
+  font: inherit;
+  color: inherit;
+  text-transform: none;
+  background-color: transparent !important;
+  border: 0;
+  margin: 0;
+  overflow: visible;
+  
+  &:hover {
+    @if $hamburger-hover-use-filter == true {
+      filter: $hamburger-hover-filter;
+    }
+    @else {
+      opacity: $hamburger-hover-opacity;
+    }
+
+    .hamburger-inner{
+
+      //General
+      background: {
+        color: $burgerHoverCol; 
+      }
+
+      &:before,&:after {
+
+        //General
+        background: {
+          color: $burgerHoverCol;
+        }
+      }
+
+      &.black-burger{
+        //General
+        background: {
+          color: $black; 
+        }
+
+        &:before,&:after {
+
+          //General
+          background: {
+            color: $black;
+          }
+        }  
+      }
+    }
+  }
+
+  //Media
+  /*@media(min-width: 1650px){
+
+    padding: $hamburger-padding-y $hamburger-padding-x;
+    
+  }*/
+
+    .white-header & {
+  
+      .menu-text {
+  
+        color: $black;
+      }
+
+      .hamburger-inner{
+
+        //General
+        background: {
+          color: $white;
+        }
+      
+        &:before,
+        &:after {
+      
+          //General
+          background: {
+            color: $white;
+          }
+        }
+
+        @media all and (min-width: $menu-change-w) {
+
+          //Text
+          background: {
+            color: $black;
+          }
+        
+          &:before,
+          &:after {
+        
+            //General
+            background: {
+              color: $black;
+            }
+          }
+
+          //States
+          &:hover{
+              
+              //General
+              background: {
+                color: $black;
+              }
+            
+              &:before,
+              &:after {
+            
+              //General
+              background: {
+                color: $black;
+              }
+            }
+          }
+        }
+      }
+    }
+}
+
+.hamburger-box {
+
+  width: calc(#{$hamburger-layer-width} / 2);
+  height: calc(calc(calc(#{$hamburger-layer-height} / 2) * 3) + calc(calc(#{$hamburger-layer-spacing} / 2) * 3));
+  display: inline-block;
+  position: relative;
+
+  //FLex
+  @include flexbox();
+  @include justify-content(center);
+  @include align-items(center);
+
+  //Structure
+  height: 100%;
+
+}
+
+.hamburger-inner {
+
+
+  &,
+  &::before,
+  &::after {
+    width: calc(#{$hamburger-layer-width}/2);
+    height: calc(#{$hamburger-layer-height}/2);
+    background-color: $hamburger-layer-color;
+    border-radius: $hamburger-layer-border-radius;
+    position: absolute;
+    transition-property: transform;
+    transition-duration: 0.15s;
+    transition-timing-function: ease;
+
+
+  }
+
+  &::before,
+  &::after {
+    content: "";
+    display: block;
+  }
+
+  &::before {
+    top: calc((($hamburger-layer-spacing/2) + ($hamburger-layer-height/2)) * -1);
+  }
+
+  &::after {
+    bottom: calc((($hamburger-layer-spacing/2) + ($hamburger-layer-height/2)) * -1);
+  }
+  }
+

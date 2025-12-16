@@ -1,0 +1,73 @@
+/**
+ * The following styles get applied inside the editor only.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+@use '../../../base/scss/base-style.scss' as *;
+@use "../../../_scss/_core.variables/variables/fonts" as *;
+
+.wp-block-fc-block-fc-button {
+
+    .block-editor-inner-blocks{
+
+        //Structure
+        width: 100%;
+    }
+    .block-editor-block-list__layout {
+    
+        //Flex
+        @include flexbox();
+        @include flex-wrap(wrap);
+    }
+
+    .block-list-appender{
+
+        //Position
+        position: relative;
+        bottom: auto;
+        right: auto;
+
+        //Structure
+        @include flexbox();
+        @include align-items(center);
+        width: auto;
+
+        //Spacing
+        margin: {
+            left: 10px !important;
+        }
+
+        button{
+
+            &:after{
+                content: 'Add Button' !important;
+            }
+        }
+    }
+
+    &.align-center {
+
+        .block-editor-block-list__layout {
+
+            //Flex
+            @include flexbox();
+            justify-content: center;
+        }
+    }
+
+    &.align-right {
+
+        .block-editor-block-list__layout {
+
+            //Flex
+            @include flexbox();
+            justify-content: flex-end;
+        }
+    }
+}

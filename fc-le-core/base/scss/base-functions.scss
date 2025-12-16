@@ -1,0 +1,551 @@
+@use "sass:color";
+@use "sass:list";
+@use "sass:meta";
+@use '../../_scss/_core.variables/index' as *;
+
+//Functions
+@mixin maxMinWidths {
+    max: {
+        width: $max_general_width;
+    }
+
+    min: {
+        width: $min_general_width;
+    }
+}
+
+@mixin standardTrans($type : all, $transitionTime : $transition_duration, $transType : ease-in) {
+    -webkit-transition-property: $type;
+    -moz-transition-property: $type;
+    -ms-transition-property: $type;
+    -o-transition-property: $type;
+    transition-property: $type;
+
+    -webkit-transition-duration: $transitionTime;
+    -moz-transition-duration: $transitionTime;
+    -ms-transition-duration: $transitionTime;
+    -o-transition-duration: $transitionTime;
+    transition-duration: $transitionTime;
+
+    -webkit-transition-timing-function: $transType;
+    -moz-transition-timing-function: $transType;
+    -ms-transition-timing-function: $transType;
+    -o-transition-timing-function: $transType;
+    transition-timing-function: $transType;
+}
+
+@mixin noPosTrans {
+    -moz-transform: translate(0, 0);
+    -ms-transform: translate(0, 0);
+    -webkit-transform: translate(0, 0);
+    transform: translate(0, 0);
+}
+
+@mixin topCenter {
+    top: 50%;
+    -moz-transform: translateY(-50%);
+    -ms-transform: translateY(-50%);
+    -webkit-transform: translateY(-50%);
+    transform: translateY(-50%);
+}
+
+@mixin leftCenter {
+    left: 50%;
+    -moz-transform: translateX(-50%);
+    -ms-transform: translateX(-50%);
+    -webkit-transform: translateX(-50%);
+    transform: translateX(-50%);
+}
+
+@mixin topLeftCenter {
+    top: 50%;
+    left: 50%;
+    -moz-transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    -webkit-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+}
+
+@mixin setTransPos($x, $y) {
+    top: $y;
+    left: $x;
+    -moz-transform: translate(0-$x, 0-$y);
+    -ms-transform: translate(0-$x, 0-$y);
+    -webkit-transform: translate(0-$x, 0-$y);
+    transform: translate(0-$x, 0-$y);
+}
+
+@mixin bgTrans($rgb, $a) {
+    background-color: rgba($rgb, $a);
+}
+
+@mixin box-sizing($border) {
+    -webkit-box-sizing: $border;
+    -moz-box-sizing: $border;
+    box-sizing: $border;
+}
+
+@mixin clearfix() {
+
+    &:before,
+    &:after {
+        content: " "; // 1
+        display: table; // 2
+    }
+
+    &:after {
+        clear: both;
+    }
+}
+
+@mixin opacity($opacity) {
+    opacity: $opacity;
+    // IE8 filter
+    $opacity-ie: ($opacity * 100);
+    filter: alpha(opacity=$opacity-ie);
+}
+
+@mixin border-radius($radius) {
+    -webkit-border-radius: $radius;
+    -moz-border-radius: $radius;
+    -o-border-radius: $radius;
+    -ms-border-radius: $radius;
+    border-radius: $radius;
+}
+
+@mixin columns($cols, $gap) {
+    -webkit-columns: $cols;
+    -moz-columns: $cols;
+    columns: $cols;
+    -webkit-column-gap: $gap;
+    -moz-column-gap: $gap;
+    column-gap: $gap;
+}
+
+@mixin rotate($deg, $org1: 100%, $org2: 0) {
+    -ms-transform: translateX($org1) translateY($org2) rotate($deg);
+    -webkit-transform: translateX($org1) translateY($org2) rotate($deg);
+    transform: translateX($org1) translateY($org2) rotate($deg);
+}
+
+@mixin rotateNoPos($deg) {
+    -ms-transform: rotate($deg);
+    -webkit-transform: rotate($deg);
+    transform: rotate($deg);
+}
+
+
+@mixin placeHolders($placeColor) {
+
+    //Placeholders
+    ::-moz-placeholder {
+        /* Firefox 19+ */
+        color: $placeColor;
+    }
+
+    :-moz-placeholder {
+        /* Firefox 18- */
+        color: $placeColor;
+    }
+
+    &::-webkit-input-placeholder {
+        /* Chrome/Opera/Safari */
+        color: $placeColor;
+    }
+
+    &::-moz-placeholder {
+        /* Firefox 19+ */
+        color: $placeColor;
+    }
+
+    &:-ms-input-placeholder {
+        /* IE 10+ */
+        color: $placeColor;
+    }
+
+    &:-moz-placeholder {
+        /* Firefox 18- */
+        color: $placeColor;
+    }
+}
+
+@mixin gsImg($gsTargetAmn: 100%) {
+
+    -webkit-filter: color.grayscale($gsTargetAmn);
+    -moz-filter: color.grayscale($gsTargetAmn);
+    -ms-filter: color.grayscale($gsTargetAmn);
+    -o-filter: color.grayscale($gsTargetAmn);
+    filter: gray;
+}
+
+@mixin bgCover {
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+@mixin attachFixed {
+    @include bgCover;
+    background-attachment: fixed;
+
+    .isMobile & {
+        background-attachment: initial;
+    }
+}
+
+@mixin titleFont {
+
+    //Text
+    font: {
+        family: $font_family_title;
+    }
+
+    line: {
+        height: $title_line_height;
+    }
+
+    @include standardTrans(color);
+}
+
+//Shadows
+@mixin setBoxShadow($chosenColour, $hozLength : 1px, $vertLength : 1px, $blurAmmn : 5px, $spreadR : 0px, $blur : 1, $opacity : 0.75, $ldOpacity : 100%, $lightenDarken : true, $percent : 100%, ) {
+    $finalColor : rgba(color.adjust($chosenColour, $lightness: -$percent), $ldOpacity);
+
+    @if($lightenDarken ==false) {
+        $finalColor : rgba(color.adjust($chosenColour, $lightness: $percent), $ldOpacity);
+    }
+
+    -webkit-box-shadow: $hozLength $vertLength $blurAmmn $spreadR rgba($finalColor, $opacity);
+    -moz-box-shadow: $hozLength $vertLength $blurAmmn $spreadR rgba($finalColor, $opacity);
+    box-shadow: $hozLength $vertLength $blurAmmn $spreadR rgba($finalColor, $opacity);
+}
+
+
+
+@mixin setTextShadow($textShadowColor, $hshadow : 2px, $vshadow : 2px, $blurRadius : 2px, $darken: true) {
+    $setColor : color.adjust($textShadowColor, $lightness: -10%);
+
+    @if ($darken !=true) {
+        $setColor : $textShadowColor;
+    }
+
+    text-shadow: $hshadow $vshadow $blurRadius $setColor;
+}
+
+
+
+
+@mixin linerGrad($deg, $col1, $col2) {
+    background: linear-gradient($deg, $col1, $col2);
+}
+
+@mixin widescreenScale() {
+
+    //Position
+    position: relative;
+
+    //Structure
+    height: 0;
+    overflow: hidden;
+
+    //Spacing
+    padding: {
+        bottom: 56.25%;
+        /* 16:9 */
+        //top: 25px;
+    }
+}
+
+
+//=== FLEXBOX MIXINS ===//
+@mixin flexbox {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+}
+
+@mixin inline-flex {
+    display: -webkit-inline-box;
+    display: -moz-inline-box;
+    display: -webkit-inline-flex;
+    display: -ms-inline-flexbox;
+    display: inline-flex;
+}
+
+@mixin flex-wrap($value: nowrap) {
+    // No Webkit/FF Box fallback.
+    -webkit-flex-wrap: $value;
+
+    @if $value ==nowrap {
+        -ms-flex-wrap: none;
+    }
+
+    @else {
+        -ms-flex-wrap: $value;
+    }
+
+    flex-wrap: $value;
+}
+
+@mixin flex-direction($value: row) {
+    @if $value ==row-reverse {
+        -webkit-box-direction: reverse;
+        -webkit-box-orient: horizontal;
+        -moz-box-direction: reverse;
+        -moz-box-orient: horizontal;
+    }
+
+    @else if $value ==column {
+        -webkit-box-direction: normal;
+        -webkit-box-orient: vertical;
+        -moz-box-direction: normal;
+        -moz-box-orient: vertical;
+    }
+
+    @else if $value ==column-reverse {
+        -webkit-box-direction: reverse;
+        -webkit-box-orient: vertical;
+        -moz-box-direction: reverse;
+        -moz-box-orient: vertical;
+    }
+
+    @else {
+        -webkit-box-direction: normal;
+        -webkit-box-orient: horizontal;
+        -moz-box-direction: normal;
+        -moz-box-orient: horizontal;
+    }
+
+    -webkit-flex-direction: $value;
+    -ms-flex-direction: $value;
+    flex-direction: $value;
+}
+
+@mixin flex-flow($values: (row nowrap)) {
+    // No Webkit/FF Box fallback.
+    -webkit-flex-flow: $values;
+    -ms-flex-flow: $values;
+    flex-flow: $values;
+}
+
+@mixin order($int: 0) {
+    -webkit-box-ordinal-group: $int + 1;
+    -moz-box-ordinal-group: $int + 1;
+    -webkit-order: $int;
+    -ms-flex-order: $int;
+    order: $int;
+}
+
+@mixin flex-grow($int: 1) {
+    -webkit-box-flex: $int;
+    -moz-box-flex: $int;
+    -webkit-flex-grow: $int;
+    -ms-flex: $int;
+    flex-grow: $int;
+}
+
+@mixin flex-shrink($int: 0) {
+    -webkit-flex-shrink: $int;
+    -moz-flex-shrink: $int;
+    -ms-flex: $int;
+    flex-shrink: $int;
+}
+
+@mixin flex-basis($value: auto) {
+    -webkit-flex-basis: $value;
+    flex-basis: $value;
+}
+
+@mixin flex($fg: 1, $fs: 0, $fb: auto) {
+
+    // Set a variable to be used by box-flex properties
+    $fg-boxflex: $fg;
+
+    // Box-Flex only supports a flex-grow value so lets grab the
+    // first item in the list and just return that.
+    @if meta.type-of($fg)=='list' {
+        $fg-boxflex: list.nth($fg, 1);
+    }
+
+    -webkit-flex-box: $fg-boxflex;
+    -moz-box: $fg-boxflex;
+    -webkit-flex: $fg $fs $fb;
+    -ms-flex: $fg $fs $fb;
+    flex: $fg $fs $fb;
+}
+
+@mixin justify-content($value: flex-start) {
+    @if $value ==flex-start {
+        -webkit-box-pack: start;
+        -moz-box-pack: start;
+        -ms-flex-pack: start;
+    }
+
+    @else if $value ==flex-end {
+        -webkit-box-pack: end;
+        -moz-box-pack: end;
+        -ms-flex-pack: end;
+    }
+
+    @else if $value ==space-between {
+        -webkit-box-pack: justify;
+        -moz-box-pack: justify;
+        -ms-flex-pack: justify;
+    }
+
+    @else if $value ==space-around {
+        -ms-flex-pack: distribute;
+    }
+
+    @else {
+        -webkit-box-pack: $value;
+        -moz-box-pack: $value;
+        -ms-flex-pack: $value;
+    }
+
+    -webkit-justify-content: $value;
+    justify-content: $value;
+}
+
+@mixin align-items($value: stretch) {
+    @if $value ==flex-start {
+        -webkit-box-align: start;
+        -moz-box-align: start;
+        -ms-flex-align: start;
+    }
+
+    @else if $value ==flex-end {
+        -webkit-box-align: end;
+        -moz-box-align: end;
+        -ms-flex-align: end;
+    }
+
+    @else {
+        -webkit-box-align: $value;
+        -moz-box-align: $value;
+        -ms-flex-align: $value;
+    }
+
+    -webkit-align-items: $value;
+    align-items: $value;
+}
+
+@mixin align-self($value: auto) {
+    // No Webkit Box Fallback.
+    -webkit-align-self: $value;
+
+    @if $value ==flex-start {
+        -ms-flex-item-align: start;
+    }
+
+    @else if $value ==flex-end {
+        -ms-flex-item-align: end;
+    }
+
+    @else {
+        -ms-flex-item-align: $value;
+    }
+
+    align-self: $value;
+}
+
+@mixin align-content($value: stretch) {
+    // No Webkit Box Fallback.
+    -webkit-align-content: $value;
+
+    @if $value ==flex-start {
+        -ms-flex-line-pack: start;
+    }
+
+    @else if $value ==flex-end {
+        -ms-flex-line-pack: end;
+    }
+
+    @else {
+        -ms-flex-line-pack: $value;
+    }
+
+    align-content: $value;
+}
+
+
+@mixin boxshadow($hozlength, $vertlength, $blur, $spread, $color, $inset: false) {
+    @if $inset {
+        -webkit-box-shadow: inset $hozlength $vertlength $blur $spread $color;
+        -moz-box-shadow: inset $hozlength $vertlength $blur $spread $color;
+        box-shadow: inset $hozlength $vertlength $blur $spread $color;
+    }
+
+    @else {
+        -webkit-box-shadow: $hozlength $vertlength $blur $spread $color;
+        -moz-box-shadow: $hozlength $vertlength $blur $spread $color;
+        box-shadow: $hozlength $vertlength $blur $spread $color;
+    }
+}
+
+@mixin animation($animation) {
+    -webkit-animation: $animation;
+    -o-animation: $animation;
+    animation: $animation;
+}
+
+@mixin pgSecInnerPadding($halfPad : false, $halfWidth : false, $halfWidthMedia : $mobile_width) {
+
+    @if($halfPad ==true) {
+        padding: $psi_general_top_bottom $psi_general_left_right_half;
+    }
+
+    @else {
+
+        padding: $psi_general_top_bottom $psi_general_left_right;
+    }
+}
+
+@mixin list-set($s: 80px, $i: 3, $class : ">*", $sb: calc($s * 2)) {
+
+    //flex
+    @include flexbox();
+    @include flex-wrap(wrap);
+
+    //Spacing
+    margin: 0 calc(#{$s} / -1);
+
+    #{$class} {
+
+        //Structure
+        width: calc(100% / #{$i} - (calc(#{$s} *2)));
+
+        margin: 0 $s $sb $s;
+    }
+}
+
+@mixin offset-list($spacingamm, $firstWidth: 50%, $secondWidth: 50%, $class : ">*", $spacingammBttm: calc($spacingamm * 2)) {
+
+    //flex
+    @include flexbox();
+    @include flex-wrap(wrap);
+
+    //Spacing
+    margin: 0 calc(#{$spacingamm} / -1);
+
+    #{$class} {
+
+
+        &:first-child{
+        
+            //Structure
+            width: calc($firstWidth - (calc(#{$spacingamm} *2)));
+
+            margin: 0 $spacingamm $spacingammBttm $spacingamm;
+        }
+        &:last-child {
+
+            //Structure
+            width: calc($secondWidth - (calc(#{$spacingamm} *2)));
+
+            margin: 0 $spacingamm $spacingammBttm $spacingamm;
+        }
+    }
+}

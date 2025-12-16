@@ -1,0 +1,116 @@
+@use '../../base/scss/base-style.scss' as *;
+
+//Elements
+.dropdown-list {
+
+    //General
+    list-style: none;
+}
+.dropdown-row {
+
+    //General
+    @include standardTrans(border-color);
+    border: {
+        bottom: $border_width solid #2A3741;
+    }
+
+    //Spacing
+    margin: {
+        bottom: #{'clamp(15px,1vw,30px)'};
+    }
+
+    padding: {
+        bottom: 30px;
+    }
+
+    //Elements
+    .dropdown-link {
+
+        //Position
+        position: relative;
+
+        //Flex
+        @include flexbox();
+        @include justify-content(space-between);
+        @include align-items(center);
+
+        //General
+        cursor: pointer;
+
+        //Text
+        text: {
+            decoration: none;
+        }
+
+        //Spacing
+        &.no-dropdown {
+            cursor: default;
+        }
+
+        .dropdown-link__number {
+
+            //Text
+            font: {
+                weight: $font_weight_semi_bold;
+            }
+
+            //Spacing
+            padding: {
+                right: #{'clamp(10px,0.66vw,20px)'};
+            }
+        }
+
+        img {
+
+            //Postition
+            position: absolute;
+            right: 0;
+            top: #{'clamp(1px,0.01vw,10px)'};
+
+            &.plus-button {
+
+                //Position
+                z-index: 2;
+            }
+        }
+
+        //States
+        &.has-open {
+
+            .plus-button {
+
+                //General
+                @include opacity(0);
+            }
+        }
+    }
+    .hidden-dropdown {
+
+        //Structure
+        display: none;
+
+        //Spacing
+        padding: {
+            top: 40px;
+        }
+    }
+
+    &.has-open {
+
+        .hidden-dropdown {
+
+            //Structure
+            display: block;
+        }
+    }
+
+    &:after,
+    &::marker {
+
+        //Structure
+        display: none !important;
+
+        //General
+        content: '';
+    }
+}

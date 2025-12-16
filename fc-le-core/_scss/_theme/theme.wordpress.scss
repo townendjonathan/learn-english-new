@@ -1,0 +1,536 @@
+//variables
+@use '../_core.variables/_index.scss' as *;
+
+//Functions
+@use '../_core.master/_index.scss' as *;
+
+
+
+strong {
+
+    //Text
+    font: {
+        weight: font_weight_medium !important;
+    }
+}
+
+
+.main-content{
+
+    //Elements
+
+    .wp-block-heading {
+
+        &:first-of-type {
+            margin-top: 0;
+        }
+    }
+
+    ol {
+
+        counter-reset: section;
+        list-style: none;
+
+        //SPacing
+        padding: {
+            left: 0 !important;
+        }
+
+        //Elements
+        >li {
+
+            //Position
+            position: relative;
+
+            //Spacing
+            margin: {
+                left: 0;
+            }
+
+            padding: {
+                top: #{'clamp(10px,1vw,25px)'};
+                bottom: #{'clamp(10px,1vw,25px)'};
+                left: #{'clamp(45px,3.8vw,85px)'};
+            }
+
+            //Text
+            line-height: 1.2em;
+
+            font: {
+                size: var(--wp--preset--font-size--standard-text); ;
+            }
+
+            //Elements
+            >ul,
+            >ol {
+
+                //Spacing
+                margin: {
+                    bottom: 0 !important;
+                }
+
+                padding: {
+                    top: #{'clamp(15px,1vw,30px)'};
+                    bottom: #{'clamp(5px,0.33vw,15px)'};
+                }
+            }
+
+            //PSEUDO
+            &:before {
+
+                //Flex
+                @include flexbox();
+                @include align-items(center);
+                @include justify-content(center);
+
+                //Position
+                position: absolute;
+                left: 0;
+                top: #{'clamp(0px,0.5vw,20px)'};
+
+                //Structure
+                width: #{'clamp(30px,2.5vw,55px)'};
+                height: #{'clamp(30px,2.5vw,55px)'};
+
+                //General
+                //@include border-radius(50%); 
+                content: '';
+                counter-increment: section;
+                border: $border_widthEL solid $black;
+
+                //text
+                content: counter(list-item);
+                color: $black;
+
+                font: {
+                    size: var(--wp--preset--font-size--small-text);
+                    weight: $font_weight_semi_bold
+                }
+
+                text: {
+                    align: center;
+                }
+
+                .has-white-color &{
+                    
+                    //text
+                    color: $white;
+                }
+            }
+
+            &::marker {
+
+                //Structure
+                display: none !important;
+
+                //General
+                content: '' !important;
+            }
+
+            //States
+            &.has-extra-small-text-font-size{
+
+                //Spacing
+                padding: {
+                    left: #{'clamp(35px,3.33vw,60px)'};
+                }
+
+                //PSEUDO
+                &:before {
+
+                    //Position
+                    top: #{'clamp(5px,0.5vw,15px)'};
+
+                    //Structure
+                    width: #{'clamp(20px,2vw,35px)'};
+                    height: #{'clamp(20px,2vw,35px)'};
+
+                    //Text
+                    font: {
+                        size: var(--wp--preset--font-size--extra-small-text);
+                    }
+                }
+            }
+            &.has-small-text-font-size {
+
+                //Spacing
+                padding: {
+                    left: #{'clamp(40px,3.5vw,70px)'};
+                }
+
+                //PSEUDO
+                &:before {
+
+                    //Position
+                    top: #{'clamp(0px,0.4vw,15px)'};
+
+                    //Structure
+                    width: #{'clamp(25px,2.2vw,45px)'};
+                    height: #{'clamp(25px,2.2vw,45px)'};
+
+                    //Text
+                    font: {
+                        size: var(--wp--preset--font-size--small-text);
+                    }
+                }
+            }
+            &.has-sub-title-font-size{
+                
+                //Spacing
+                padding: {
+                    left: #{'clamp(55px,4.66vw,100px)'};
+                }
+            
+                //PSEUDO
+                &:before {
+            
+                    //Position
+                    top: #{'clamp(0px,0.6vw,20px)'};
+            
+                    //Structure
+                    width: #{'clamp(35px,2.8vw,65px)'};
+                    height: #{'clamp(35px,2.8vw,65px)'};
+            
+                    //Text
+                    font: {
+                        size: var(--wp--preset--font-size--standard-text); ;
+                    }
+                }
+            }
+            &.has-small-title-font-size {
+
+                //Spacing
+                padding: {
+                    left: #{'clamp(65px,4.5vw,110px)'};
+                }
+
+                //PSEUDO
+                &:before {
+
+                    //Position
+                    top: #{'clamp(0px,0.8vw,25px)'};
+
+                    //Structure
+                    width: #{'clamp(40px,3vw,70px)'};
+                    height: #{'clamp(40px,3vw,70px)'};
+
+                    //Text
+                    font: {
+                        size: var(--wp--preset--font-size--standard-text); ;
+                    }
+                }
+            }
+        }
+    }
+    ul {
+
+        //Spacing
+        padding: {
+            left: 0;
+        }
+        margin: {
+            bottom: 20px;
+        }
+
+        //ELements
+        li {
+
+            //Position
+            position: relative;
+
+            //Spacing
+            padding: {
+                left: #{'clamp(25px,1.88vw,30px)'};
+                bottom: 10px;
+            }
+
+            //Text
+            line-height: 1.4em;
+
+            //States
+            &:after {
+
+                //Position
+                position: absolute;
+                left: 0;
+                top: 6px;
+
+                //Structure
+                display: block;
+                width: #{'clamp(8px,0.7vw,12px)'};
+                height: #{'clamp(8px,0.7vw,12px)'};
+
+                //General
+                content: '';
+                @include border-radius(50%);
+                background: {
+                    color: $black;
+                }
+
+                @media all and (min-width: $tablet_width) {
+
+                    top: 8px;
+
+                }
+            }
+            &.has-extra-small-text-font-size{
+                    
+                    //Spacing
+                    padding: {
+                        left: #{'clamp(15px,2vw,30px)'};
+                    }
+    
+                    //States
+                    &:after {
+    
+                        //Position
+                        top: #{'clamp(5px,0.5vw,12px)'};
+    
+                        //Structure
+                        width: #{'clamp(5px,0.5vw,12px)'};
+                        height: #{'clamp(5px,0.5vw,12px)'};
+                    }
+            }
+            &.has-small-text-font-size {
+
+                //Spacing
+                padding: {
+                    left: #{'clamp(15px,2vw,30px)'};
+                }
+
+                //States
+                &:after {
+
+                    //Position
+                    top: #{'clamp(5px,0.7vw,15px)'};
+
+                    //Structure
+                    width: #{'clamp(5px,0.5vw,15px)'};
+                    height: #{'clamp(5px,0.5vw,15px)'};
+                }
+            }
+            &.has-large-text-font-size {
+
+                //States
+                &:after {
+
+                    //Position
+                    top: #{'clamp(5px,0.55vw,30px)'};
+
+                    //Structure
+                    width: #{'clamp(10px,1.041vw,25px)'};
+                    height: #{'clamp(10px,1.041vw,25px)'};
+                }
+            }
+
+            &.has-sub-title-font-size{
+                    
+                    //Spacing
+                    padding: {
+                        left: #{'clamp(25px,2.5vw,50px)'};
+                    }
+
+                    line-height: 1.2em;
+    
+                    //States
+                    &:after {
+    
+                        //Position
+                        top: #{'clamp(0px,0.7vw,30px)'};
+    
+                        //Structure
+                        width: #{'clamp(8px,1.041vw,25px)'};
+                        height: #{'clamp(8px,1.041vw,25px)'};
+                    }
+            }
+
+            &.has-small-title-font-size {
+
+                line-height: 1.2em;
+
+                //Spacing
+                padding: {
+                    left: #{'clamp(30px,2.5vw,60px)'};
+                }
+
+                //States
+                &:after {
+
+                    //Position
+                    top: #{'clamp(5px,1vw,18px)'};
+
+                    //Structure
+                    width: #{'clamp(10px,1.272vw,30px)'};
+                    height: #{'clamp(10px,1.272vw,30px)'};
+                }
+            }
+
+            &.has-main-title-font-size {
+
+                //Text
+                line-height: 1.2em;
+
+                //Spacing
+                padding: {
+                    left: #{'clamp(40px,3vw,60px)'};
+                }
+
+                //States
+                &:after {
+
+                    //Position
+                    top: #{'clamp(5px,1.77vw,30px)'};
+
+                    //Structure
+                    width: #{'clamp(15px,1.55vw,30px)'};
+                    height: #{'clamp(15px,1.55vw,30px)'};
+                }
+            }
+            
+
+
+            &::marker {
+
+                //Structure
+                display: none !important;
+
+                //General
+                content: '' !important;
+            }
+        }
+
+    }
+}
+
+.react-datepicker-popper{
+    z-index: 999;
+
+    .react-datepicker__current-month{
+
+        //Text
+        font: {
+            size: var(--wp--preset--font-size--extra-small-text);
+        }
+
+        padding: {
+            bottom: 10px;
+        }
+    }
+}
+
+#wpadminbar {
+    z-index: 1000000000;
+}
+.wp-block-list {
+
+    list-style-position: inside; 
+    list-style-type: disc;
+    margin: 0 0 1.5em;
+    font-size: 1rem;
+    line-height: 1.6;
+    padding: 0;
+
+    //Elements
+    li {
+
+        //Structure
+        display: list-item;
+
+        //General
+        vertical-align: middle; // Align marker with text
+
+        //Spacing
+        margin-bottom: 0.1em;
+        
+        //Elements
+        .block-editor-rich-text__editable {
+        
+            //Structure
+            display: inline;
+        }
+    }
+
+    // Nested lists
+    ul,
+    ol {
+
+        //General
+        list-style-position: outside;
+
+        //Spacing
+        margin-top: 0.5em;
+        margin-bottom: 0.5em;
+        padding-left: 1.5em;
+
+    }
+
+    // Ordered list styling
+    ol {
+
+        //General
+        list-style-type: decimal;
+    }
+}
+
+ul{
+
+    &.wp-block-list{
+
+        //General
+        list-style-type: disc;
+
+        li {
+            position: relative;
+            list-style-type: none; // Remove default marker
+    
+            // Add left padding for the bullet
+            padding-left: 1em;
+            margin: {
+                bottom: 10px;
+            }
+    
+            // Custom bullet
+            &:before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 0.5em; // Center vertically with text
+                display: block;
+                width: 0.4em;
+                height: 0.4em;
+                border-radius: 50%;
+                background: currentColor; // Use text color for bullet
+            }
+        }
+    }
+}
+
+.list--ticks{
+
+    li{
+
+        padding: {
+            left: 1.3em !important;
+        }
+    }
+
+    li:before {
+    
+        //Structure
+        display: inline-block !important;
+        content: "\f00c" !important;
+        font-family: "Font Awesome 6 Pro", "Font Awesome 6 Free", "FontAwesome", serif;
+        font-weight: 700;
+        margin-right: .9em;
+        margin-top: 0px;
+
+        
+
+        top: auto !important;
+        left: 0;
+
+        background: {
+            color: transparent !important;
+        }
+    }
+}

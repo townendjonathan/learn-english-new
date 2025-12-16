@@ -1,0 +1,94 @@
+//variables
+@use '../_core.variables/_index.scss' as *;
+
+//Functions
+@use '../_core.master/_index.scss' as *;
+
+
+//Families
+body {
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+.font-bold{
+
+	//Font
+	font: {
+		weight: $font_weight_bold !important;
+	}
+}
+.font-uppercase{
+
+	//Text
+	text: {
+		transform: uppercase !important;
+	}
+}
+
+
+a {
+
+	//Text
+	text: {
+		decoration: underline;
+	}
+
+	//States
+	&:hover {
+
+		//Text
+		text: {
+			decoration: none;
+		}
+	}
+
+	&[href^="tel:"] {
+
+		//Text
+		text: {
+			decoration: none;
+		}
+	}
+}
+
+
+//Variations
+.wp-block-heading,
+p {
+
+	//States
+	&.is-style-no-space-bottom {
+
+		//Spacing
+		padding: {
+			bottom: 0;
+		}
+		margin: {
+			bottom: 0;
+		}
+	}
+	&.has-background{
+
+		//Structure
+		display: inline-block;
+		padding: 10px 15px;
+
+		//General
+		@include border-radius(6px);
+
+		//Spacing
+		margin: {
+			bottom: 15px;
+		}
+	}
+
+}
+
+.has-font-weight-semibold{
+
+	//Text
+	font: {
+		weight: $font_weight_semi_bold !important;
+	}
+}

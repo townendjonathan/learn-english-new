@@ -1,0 +1,69 @@
+@use '../../scss/base-style.scss' as *;
+
+.remove-replace-btns {
+
+    //Flex
+    @include flexbox();
+
+    >div {
+
+        //Spacing
+        margin: {
+            top: #{'clamp(5px,0.33vw,10px)'};
+            right: #{'clamp(5px,0.33vw,10px)'};
+            left: #{'clamp(5px,0.33vw,10px)'};
+            bottom: #{'clamp(5px,0.33vw,10px)'};
+        }
+    }
+
+    button {
+
+        //States
+        &:not(.is-secondary) {
+
+            //General
+            background: {
+                color: var(--wp-admin-theme-color);
+            }
+
+            //Text
+            color: var(--wp--preset--color--white);
+        }
+    }
+}
+.success-message{
+    
+    //General
+    background: {
+        color: rgba(#EFEFEF, 0.5); 
+    }
+    overflow: hidden;
+
+    //Spacing
+    padding: 5%;
+
+    //Elements
+    span{
+
+        //Structure
+        display: inline-block;
+
+        //General
+        background: {
+            color: $success_green;
+        }
+
+        //Text
+        font: {
+            weight: font_weight_medium;
+        }
+        color: $white;
+
+        //Spacing
+        margin: {
+            top: #{'clamp(15px,1vw,30px)'};
+            bottom: #{'clamp(5px,0.33vw,10px)'};
+        }
+        padding: #{'clamp(5px,0.33vw,10px)'};
+    }
+}

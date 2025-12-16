@@ -1,0 +1,61 @@
+//variables
+@use '../_core.variables/_index.scss' as *;
+
+//Functions
+@use '../_core.master/_index.scss' as *;
+
+//Families
+
+
+//Sizes & weight
+html{ 
+	
+	//Text
+	font: {
+		size: var(--wp--preset--font-size--standard-text); ;
+	}
+
+
+	//Elements
+	strong {
+		font: {
+			weight: $font_weight_semi_bold;
+		}
+	}
+}
+
+
+input,p,li,dt,dd,label{
+	//Text
+	line-height:$body_line_height;
+}
+
+//Lists
+ul{
+	//Text
+	list-style:none;	
+}
+
+//General spacing
+
+//text-decorations
+a{
+
+
+	//Types
+	&[href^=tel]{
+
+		//General
+		cursor: default !important;
+
+		//Pseudos
+		&:hover{
+			//Text
+			text: {
+				decoration: none;	
+			}
+		}
+	}
+}
+
+

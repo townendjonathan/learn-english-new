@@ -1,0 +1,42 @@
+//variables
+@use '../_core.variables/_index.scss' as *;
+
+//Functions
+@use '../_core.master/_index.scss' as *;
+
+.scrollBar {
+
+	//Elements
+	.simplebar-track {}
+
+	//Elements
+	.simplebar-scrollbar {
+
+		//Sattes
+		&.simplebar-visible {
+
+			//States
+			&:before {
+
+				//osition
+				left: 0;
+
+				//General
+				border-radius: 0;
+
+				//Structure
+				width: 11px;
+			}
+		}
+	}
+
+
+	//States
+	&.simplebar-scrollable-y {
+
+		//Spacing
+		padding: {
+			right: #{'clamp(25px,2vw,50px)'};
+		}
+	}
+}

@@ -1,0 +1,292 @@
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+@use '../../base/scss/base-style.scss' as *;
+@use '../../base/dropdown/fc-dropdown.scss' as *; 
+
+$blockName: 'wp-block-fc-block-fc-core-header'; 
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+.#{$blockName} {
+    
+    //Position
+    position: absolute;
+    z-index: 1000000;
+    
+    //Structure 
+    width: 100%;
+
+    //general
+    @include animation(fadeIn 1.5s forwards);
+    @include standardTrans(all, 0.2s);
+
+    //Elements
+    .header__inner{
+
+        //Position
+        position: relative;
+        z-index: 100;
+
+        //Spacing
+        padding: {
+            top: 10px;
+            bottom: 10px;
+        }
+
+        //Elements
+        .header__inner__top{
+
+            //Flex
+            @include flexbox();
+            @include justify-content(space-between);
+            @include align-items(center);
+
+            .header__inner__top__mobile-menu{
+
+                //Structure
+                @include flexbox();
+                @include align-items(center);
+
+                .mobile-search-button{
+
+                    //Spacing
+                    margin: {
+                        right: 30px;
+                    }
+
+                    font: {
+                        size: 20px;
+                    }
+
+                    .home &{
+
+                        //Text
+                        color: $white;
+                    }
+                    
+                }
+            }
+        }
+        .header__inner__top-menu{
+
+            //Position
+            position: relative;
+
+            //FLex
+            display: none;
+
+            //Spacing
+            padding: {
+                bottom: 8px;
+            }
+
+            //Elements
+            >li{
+
+
+                //Spacing
+                margin: 0 16px;
+
+                //States
+                &:last-of-type, &:first-of-type {
+
+                    //Spacing
+                    margin: 0;
+                }
+
+                //Elements
+                a{
+
+                    //Structure
+                    height: 100%;
+
+                    &.active{
+
+                        //PSEUDO
+                        &:before {
+
+                            //Position
+                            left: calc(240px / 2 - 20px) !important;
+                        
+                            //General
+                            border-bottom: 32px solid #fff;
+                            border-left: 31px solid transparent;
+                            border-right: 31px solid transparent;
+                            content: "";
+                            filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .85));
+                            left: 50%;
+                            position: absolute;
+                            top: 40px;
+                            transform: translateX(-50%);
+                            z-index: 1;
+                        }
+                    }
+                }
+                .dropdown-menu{
+
+                    //Structure
+                    display: none;
+                    width: 240px;
+
+                    .dropdown-menu__inner,.top-dropdown-menu{
+
+                        //Structure
+                        width: 100%;
+
+                        //Elements
+                        a{
+
+                            //Structure
+                            display: block;
+
+                            //Spacing
+                            padding: 14.4px 20px;
+
+                            //Text
+                            font: {
+                                size: var(--wp--preset--font-size--extra-small-text);
+                                weight: $font_weight_semi_bold;
+                            }
+                            text: {
+                                decoration: none;
+                            }
+
+                            &:hover{
+
+                                //General
+                                background-color: $dark_blue;
+
+                                //Text
+                                color: $white;
+                                text: {
+                                    decoration: underline;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .header-inner__logo{
+
+            //Position
+            position: relative;
+            z-index: 1000;
+
+            //Structure
+            @include flexbox();
+            @include align-items(center);
+            width: 120px;
+
+            //Elements
+            img{
+
+                //Structure
+                width: 100%;
+                height: auto;
+                @include standardTrans(all);
+
+
+                //States
+                &.white-image{
+                    
+                    //General
+                    -webkit-filter: grayscale(1) invert(1);
+                    filter: grayscale(1) invert(1);
+                }
+            }
+        }
+    }
+
+    .mobile-menu-open &{
+
+        //General
+        background-color: $dark_blue;
+    }
+    .breadcrumb-container{
+
+        //General
+        background-color: $dark_blue;
+
+        //Elements
+        a,span{
+
+            //Text
+            color: $white;
+            font: {
+                size: 14px;
+            }
+        }
+        .breadcrumb-spacing{
+
+            //Spacing
+            padding: {
+                top: 5px;
+                bottom: 5px;
+            }
+        }
+    }
+
+    //States
+    &.not-homepage {
+
+        //Position
+        position: relative;
+
+        //General
+        background-color: $white;
+    }
+
+    @media all and (min-width: $menu-change-w) {
+
+        //Elements
+        .header__inner {
+
+            //Spacing
+            padding: {
+                top: 0;
+                bottom: 0;
+            }
+
+            //Elements
+            .header__inner__top{
+
+                //FLex
+                @include align-items(flex-end);
+
+                .header__inner__top__mobile-menu{
+
+                    //Structure
+                    display: none;
+                }
+            }
+            .header__inner__top-menu {
+
+                //FLex
+                @include flexbox();
+                @include align-items(center);
+            }
+            .header-inner__logo {
+
+                //Structure
+                width: 202px;
+
+                //spacing
+                padding: 30px 0 8px;
+            }
+        }
+    }
+}
+    

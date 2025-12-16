@@ -1,0 +1,83 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "fc-block/fc-video",
+	"version": "0.1.2",
+	"title": "Video",
+	"category": "fc-theme-core",
+	"icon": "format-video",
+	"description": "Internal video block.",
+	"parent": ["fc-block/fc-text-inner"],
+	"supports": {
+		"html": false,
+		"color": {
+			"text": false,
+			"background": false,
+			"gradients": true
+		}
+	},
+	"textdomain": "fc-video",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./output.js",
+	"attributes": {
+		"localVideoCode": {
+			"type": "string",
+			"default": ""
+		},
+		"localVideoID": {
+			"type": "number",
+			"default": 0
+		},
+		"videoCode": {
+			"type": "string"
+		},
+		"videoTitle": {
+			"type": "string",
+			"default": "Example title"
+		},
+		"videoWidth": {
+			"type": "number"
+		},
+		"preview": {
+			"type": "boolean",
+			"default": false
+		},
+		"videoSource": {
+			"type": "string",
+			"default": "vimeo"
+		},
+		"hideControls": {
+			"type": "boolean",
+			"default": true
+		},
+		"imageURL": {
+			"type": "string",
+			"default": ""
+		},
+		"imageID": {
+			"type": "number",
+			"default": 0
+		},
+		"ytShort": {
+			"type": "boolean",
+			"default": false
+		},
+		"withText": {
+			"type": "boolean",
+			"default": false
+		},
+		"randomID": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"example": {
+		"viewportWidth": 700,
+		"viewportHeight": 401,
+		"attributes": {
+			"preview": true
+		}
+	}
+}
